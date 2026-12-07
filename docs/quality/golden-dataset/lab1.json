@@ -1,0 +1,62 @@
+[
+  {
+    "departure": "12:00",
+    "deadline": "13:00",
+    "priority": "fast",
+    "expected": "lunch"
+  },
+  {
+    "departure": "12:00",
+    "deadline": "13:00",
+    "priority": "local",
+    "expected": "local"
+  },
+  {
+    "departure": "12:00",
+    "deadline": "12:57",
+    "priority": "local",
+    "expected": "local"
+  },
+  {
+    "departure": "12:00",
+    "deadline": "12:56",
+    "priority": "local",
+    "expected": "lunch"
+  },
+  {
+    "departure": "12:00",
+    "deadline": "12:50",
+    "priority": "fast",
+    "expected": "lunch"
+  },
+  {
+    "departure": "12:00",
+    "deadline": "12:49",
+    "priority": "fast",
+    "expected": null
+  },
+  {
+    "departure": "11:50",
+    "deadline": "12:31",
+    "priority": "fast",
+    "expected": "quick"
+  },
+  {
+    "departure": "11:50",
+    "deadline": "12:30",
+    "priority": "fast",
+    "expected": null
+  },
+  {
+    "departure": "10:45",
+    "deadline": "12:00",
+    "priority": "local",
+    "expected": null
+  },
+  {
+    "departure": "11:55",
+    "deadline": "12:55",
+    "priority": "fast",
+    "expected": "lunch"
+  }
+]

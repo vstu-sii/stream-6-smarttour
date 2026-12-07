@@ -1,0 +1,29 @@
+[
+  {
+    "id": "lunch",
+    "name": "Обед",
+    "to": 8,
+    "from": 12,
+    "opens": "11:00",
+    "closes": "15:00",
+    "local": false
+  },
+  {
+    "id": "local",
+    "name": "Местная кухня",
+    "to": 12,
+    "from": 15,
+    "opens": "11:00",
+    "closes": "15:00",
+    "local": true
+  },
+  {
+    "id": "quick",
+    "name": "Быстрое кафе",
+    "to": 5,
+    "from": 6,
+    "opens": "11:00",
+    "closes": "12:25",
+    "local": false
+  }
+]
