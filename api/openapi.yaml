@@ -1,0 +1,70 @@
+openapi: 3.0.3
+info:
+  title: SmartTour Recommendation API
+  version: 0.2.0
+paths:
+  /recommend:
+    post:
+      summary: Выбрать кафе по пути из А в Б (контракт ЛР 3)
+      operationId: recommend
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [departure, deadline, priority]
+              description: Срок строго позже выхода в тот же день.
+              properties:
+                departure: {$ref: '#/components/schemas/Time'}
+                deadline: {$ref: '#/components/schemas/Time'}
+                priority: {type: string, enum: [fast, local]}
+            example: {departure: '12:00', deadline: '13:00', priority: local}
+      responses:
+        '200':
+          description: План обеда либо отсутствие допустимых кафе
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    required: [status, cafeId, arrival, reason]
+                    properties:
+                      status: {type: string, enum: [ok]}
+                      cafeId: {type: string, enum: [local, lunch, quick]}
+                      arrival: {$ref: '#/components/schemas/Time'}
+                      reason: {type: string, enum: [fastest, local, fallback]}
+                  - type: object
+                    required: [status, reason]
+                    properties:
+                      status: {type: string, enum: [empty]}
+                      reason: {type: string, enum: [no_feasible_stop]}
+              examples:
+                match:
+                  value: {status: ok, cafeId: local, arrival: '12:57', reason: local}
+                empty:
+                  value: {status: empty, reason: no_feasible_stop}
+        '422':
+          description: Ошибка формата или порядка времени
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {status: invalid, message: 'Проверь время'}
+        '503':
+          description: Каталог недоступен
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {status: unavailable, message: 'Повтори запрос'}
+components:
+  schemas:
+    Time:
+      type: string
+      pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+    Error:
+      type: object
+      required: [status, message]
+      properties:
+        status: {type: string, enum: [invalid, unavailable]}
+        message: {type: string}

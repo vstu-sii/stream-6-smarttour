@@ -1,3 +1,19 @@
+# Смарт Тур · ЛР № 2 · Проектирование системы
+
+Волгоград, пеший маршрут А–Б. Турист задаёт время выхода, срок и приоритет. Главная задача этой работы — показать, как связаны интерфейс, API каталога и база.
+
+## Запуск прототипа
+
+Из корня репозитория запусти `docker compose -f compose.dev.yml up -d --wait`. Открой http://127.0.0.1:8800/ и пройди [пять сценариев](docs/use-cases/README.md). При выходе в 12:00 и сроке 13:00 переключи приоритет. Прибытие изменится с 12:50 на 12:57. Остановка — `docker compose -f compose.dev.yml down`.
+
+Без Docker открой два терминала в корне проекта. Запусти `python dev_server.py api` и `python dev_server.py ui` в разных окнах. Нужен Python 3.11 или новее. Для остановки нажми Ctrl+C в каждом.
+
+[Экран](frontend/prototype/local.png) · [Контекст](docs/architecture/context.puml) · [Контейнеры](docs/architecture/container.puml) · [ERD](database/erd.puml) · [Проверки](docs/quality/dod.md)
+
+В этой версии UI получает каталог по GET /data/cafes.json и считает результат в браузере. [POST /recommend](api/openapi.yaml) описан для следующей работы. Запрос не отправляется внешним моделям.
+
+Архитектура — `npx --yes aact@3.0.0-beta.29 check` с Node.js 24. Тесты — `python -m unittest discover -s tests -v`. Подробности в [плане](docs/quality/test-plan.md).
+
 # Смарт Тур · ЛР № 1
 
 ## Публичная заглушка (Hello-world)

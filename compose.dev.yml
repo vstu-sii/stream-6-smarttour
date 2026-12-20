@@ -1,0 +1,40 @@
+services:
+  api:
+    image: python:3.14-slim
+    working_dir: /app
+    command: python -B dev_server.py api
+    environment:
+      DB: /state/demo.sqlite
+      BIND: 0.0.0.0
+    networks: [demo]
+    volumes:
+      - .:/app:ro
+      - state:/state
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; assert u.urlopen('http://127.0.0.1:8801/data/cafes.json').status==200"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+  ui:
+    image: python:3.14-slim
+    working_dir: /app
+    command: python -B dev_server.py ui
+    environment:
+      API: http://api:8801
+      BIND: 0.0.0.0
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [demo]
+    volumes:
+      - .:/app:ro
+    ports: ["127.0.0.1:8800:8800"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; assert u.urlopen('http://127.0.0.1:8800/').status==200"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+networks:
+  demo: {}
+volumes:
+  state: {}

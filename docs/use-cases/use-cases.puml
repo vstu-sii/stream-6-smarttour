@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+actor "Турист" as t
+rectangle "Смарт Тур" {
+ usecase "UC1. Найти быстрый вариант" as fast
+ usecase "UC2. Выбрать местную кухню" as local
+ usecase "UC3. Получить замену" as alt
+ usecase "UC4. Узнать причину отказа" as none
+ usecase "UC5. Исправить время" as fix
+ usecase "Проверить время и доступность" as check
+}
+t -- fast
+t -- local
+t -- alt
+t -- none
+t -- fix
+fast ..> check : <<include>>
+local ..> check : <<include>>
+alt ..> local : <<extend>>\nнет местной, есть другая
+none ..> check : <<extend>>\nнет допустимых
+fix ..> check : <<extend>>\nошибка ввода
+@enduml
