@@ -1,0 +1,20 @@
+name: Smart Tour tests
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m unittest discover -s tests -v
+      - name: Build and verify Docker Compose
+        run: |
+          docker compose up -d --build --wait --wait-timeout 60
+          curl --fail --retry 5 --retry-connrefused http://127.0.0.1:8766/health
+      - name: Stop Docker Compose
+        if: always()
+        run: docker compose down
