@@ -313,5 +313,26 @@
     "deadline": "13:00",
     "priority": "x",
     "expected": "invalid"
+  },
+  {
+    "uc": "UC1",
+    "departure": "12:00",
+    "deadline": "12:55",
+    "priority": "fast",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC3",
+    "departure": "12:00",
+    "deadline": "12:55",
+    "priority": "local",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC5",
+    "departure": "12:00",
+    "deadline": "11:45",
+    "priority": "fast",
+    "expected": "invalid"
   }
 ]

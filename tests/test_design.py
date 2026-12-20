@@ -9,8 +9,8 @@ from smart_tour import recommend, ROOT
 class Design(unittest.TestCase):
     def test_golden(self):
         rows=json.loads((ROOT/'docs/quality/golden-dataset/lab2.json').read_text(encoding='utf8'))
-        self.assertEqual(len(rows),45)
-        self.assertEqual(len({(r['departure'],r['deadline'],r['priority']) for r in rows}),45)
+        self.assertEqual(len(rows),48)
+        self.assertEqual(len({(r['departure'],r['deadline'],r['priority']) for r in rows}),48)
         self.assertEqual({r['uc'] for r in rows},{f'UC{i}' for i in range(1,6)})
         for r in rows:
             with self.subTest(case=r):
