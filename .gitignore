@@ -1,3 +1,6 @@
 __pycache__/
 .env
 demo.sqlite
+*.sqlite*
+traces.html
+node_modules/

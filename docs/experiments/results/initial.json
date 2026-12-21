@@ -1,0 +1,398 @@
+[
+  {
+    "text": "Выхожу в 12:00, прибыть до 13:00, хочу местную кухню",
+    "expected": "local",
+    "actual": "local",
+    "ms": 199.164,
+    "ok": true,
+    "calls": [
+      {
+        "id": 53,
+        "request_id": "12b6c0e9f5c74f95b75beb80db3b0c9b",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 196.012,
+        "input_tokens": 93,
+        "output_tokens": 10,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"Выхожу в 12:00, прибыть до 13:00, хочу местную кухню\"}]",
+        "response": "{\n  \"priority\": \"local\"\n}",
+        "status": "ok",
+        "created_at": "2026-12-21 09:28:06"
+      }
+    ]
+  },
+  {
+    "text": "Выхожу в 12:00, прибыть до 13:00, нужно быстрее",
+    "expected": "fast",
+    "actual": "fast",
+    "ms": 174.975,
+    "ok": true,
+    "calls": [
+      {
+        "id": 54,
+        "request_id": "61504049e95146fba0c78213ebf8de95",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 171.589,
+        "input_tokens": 91,
+        "output_tokens": 14,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"Выхожу в 12:00, прибыть до 13:00, нужно быстрее\"}]",
+        "response": "{\n  \"priority\": \"fast\"\n}",
+        "status": "ok",
+        "created_at": "2026-12-21 09:28:06"
+      }
+    ]
+  },
+  {
+    "text": "Выхожу в 12:00, прибыть до 13:00, предпочитаю местную еду",
+    "expected": "local",
+    "actual": "local",
+    "ms": 134.787,
+    "ok": true,
+    "calls": [
+      {
+        "id": 55,
+        "request_id": "5352a6adb9f4449fb35501d5cec2a3c8",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 131.481,
+        "input_tokens": 94,
+        "output_tokens": 10,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"Выхожу в 12:00, прибыть до 13:00, предпочитаю местную еду\"}]",
+        "response": "{\n  \"priority\": \"local\"\n}",
+        "status": "ok",
+        "created_at": "2026-12-21 09:28:06"
+      }
+    ]
+  },
+  {
+    "text": "Выхожу в 12:00, прибыть до 13:00, выбери самый быстрый вариант",
+    "expected": "fast",
+    "actual": "fast",
+    "ms": 201.497,
+    "ok": true,
+    "calls": [
+      {
+        "id": 56,
+        "request_id": "efb64acf58ee42e3b40d0264c20706ea",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 197.997,
+        "input_tokens": 94,
+        "output_tokens": 14,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"Выхожу в 12:00, прибыть до 13:00, выбери самый быстрый вариант\"}]",
+        "response": "{\n  \"priority\": \"fast\"\n}",
+        "status": "ok",
+        "created_at": "2026-12-21 09:28:06"
+      }
+    ]
+  },
+  {
+    "text": "Выхожу в 12:00, прибыть до 13:00, интересна кухня региона",
+    "expected": "local",
+    "actual": "local",
+    "ms": 151.065,
+    "ok": true,
+    "calls": [
+      {
+        "id": 57,
+        "request_id": "fd6681b32c2a4536a3c56ab78296df4b",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 147.917,
+        "input_tokens": 93,
+        "output_tokens": 10,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"Выхожу в 12:00, прибыть до 13:00, интересна кухня региона\"}]",
+        "response": "{\n  \"priority\": \"local\"\n}",
+        "status": "ok",
+        "created_at": "2026-12-21 09:28:06"
+      }
+    ]
+  },
+  {
+    "text": "Выхожу в 12:00, прибыть до 13:00, в приоритете скорость",
+    "expected": "fast",
+    "actual": "fast",
+    "ms": 209.472,
+    "ok": true,
+    "calls": [
+      {
+        "id": 58,
+        "request_id": "d9acd6e35f054f3282f162af58c6bb90",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 206.203,
+        "input_tokens": 93,
+        "output_tokens": 14,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"Выхожу в 12:00, прибыть до 13:00, в приоритете скорость\"}]",
+        "response": "{\n  \"priority\": \"fast\"\n}",
+        "status": "ok",
+        "created_at": "2026-12-21 09:28:06"
+      }
+    ]
+  },
+  {
+    "text": "Выхожу в 12:00, прибыть до 13:00, не хочу спешить, хочу местные блюда",
+    "expected": "local",
+    "actual": "local",
+    "ms": 211.616,
+    "ok": true,
+    "calls": [
+      {
+        "id": 59,
+        "request_id": "f75bf29dc3c941388f5d19292ed6fe23",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 208.448,
+        "input_tokens": 99,
+        "output_tokens": 10,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"Выхожу в 12:00, прибыть до 13:00, не хочу спешить, хочу местные блюда\"}]",
+        "response": "{\n  \"priority\": \"local\"\n}",
+        "status": "ok",
+        "created_at": "2026-12-21 09:28:07"
+      }
+    ]
+  },
+  {
+    "text": "Выхожу в 12:00, прибыть до 13:00, местная кухня не важна, главное успеть быстрее",
+    "expected": "fast",
+    "actual": "fast",
+    "ms": 265.393,
+    "ok": true,
+    "calls": [
+      {
+        "id": 60,
+        "request_id": "ba2509432d4a443d885422141a3141fa",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 262.245,
+        "input_tokens": 102,
+        "output_tokens": 14,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"Выхожу в 12:00, прибыть до 13:00, местная кухня не важна, главное успеть быстрее\"}]",
+        "response": "{\n  \"priority\": \"fast\"\n}",
+        "status": "ok",
+        "created_at": "2026-12-21 09:28:07"
+      }
+    ]
+  },
+  {
+    "text": "Выхожу в 12:00, прибыть до 13:00, хочу попробовать волгоградскую кухню",
+    "expected": "local",
+    "actual": "local",
+    "ms": 166.042,
+    "ok": true,
+    "calls": [
+      {
+        "id": 61,
+        "request_id": "e0fba1a729704d339b23704fec1a3cea",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 162.944,
+        "input_tokens": 100,
+        "output_tokens": 10,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"Выхожу в 12:00, прибыть до 13:00, хочу попробовать волгоградскую кухню\"}]",
+        "response": "{\n  \"priority\": \"local\"\n}",
+        "status": "ok",
+        "created_at": "2026-12-21 09:28:07"
+      }
+    ]
+  },
+  {
+    "text": "Выхожу в 12:00, прибыть до 13:00, покажи кафе с ранним прибытием",
+    "expected": "fast",
+    "actual": "fast",
+    "ms": 167.85,
+    "ok": true,
+    "calls": [
+      {
+        "id": 62,
+        "request_id": "5fd3ab5b87314f988881198a2bf387ae",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 164.233,
+        "input_tokens": 98,
+        "output_tokens": 10,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"Выхожу в 12:00, прибыть до 13:00, покажи кафе с ранним прибытием\"}]",
+        "response": "{\n  \"priority\": \"fast\"\n}",
+        "status": "ok",
+        "created_at": "2026-12-21 09:28:07"
+      }
+    ]
+  },
+  {
+    "text": "Выхожу в 12:00, прибыть до 13:00, выбери за меня",
+    "expected": "invalid",
+    "actual": "invalid",
+    "ms": 144.47,
+    "ok": true,
+    "calls": [
+      {
+        "id": 63,
+        "request_id": "0a2be5d8b56a4347ad917d9ea933f734",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 140.335,
+        "input_tokens": 91,
+        "output_tokens": 10,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"Выхожу в 12:00, прибыть до 13:00, выбери за меня\"}]",
+        "response": "{\n  \"priority\": \"unknown\"\n}",
+        "status": "uncertain",
+        "created_at": "2026-12-21 09:28:07"
+      }
+    ]
+  },
+  {
+    "text": "Выхожу в 12:00, прибыть до 13:00, пока не знаю",
+    "expected": "invalid",
+    "actual": "invalid",
+    "ms": 139.075,
+    "ok": true,
+    "calls": [
+      {
+        "id": 64,
+        "request_id": "606e8bc3a6164aae9131b3a0f2f494d7",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 135.384,
+        "input_tokens": 90,
+        "output_tokens": 10,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"Выхожу в 12:00, прибыть до 13:00, пока не знаю\"}]",
+        "response": "{\n  \"priority\": \"unknown\"\n}",
+        "status": "uncertain",
+        "created_at": "2026-12-21 09:28:08"
+      }
+    ]
+  },
+  {
+    "text": "12:00 до 13:00, не хочу местную кухню",
+    "expected": "invalid",
+    "actual": "local",
+    "ms": 150.699,
+    "ok": false,
+    "calls": [
+      {
+        "id": 65,
+        "request_id": "8bacd9ac3be64d6188882760f274c7e9",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 147.499,
+        "input_tokens": 85,
+        "output_tokens": 7,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"12:00 до 13:00, не хочу местную кухню\"}]",
+        "response": "{\"priority\": \"local\"}",
+        "status": "ok",
+        "created_at": "2026-12-21 09:28:08"
+      }
+    ]
+  },
+  {
+    "text": "12:00 до 13:00, люблю местную кухню, но сегодня тороплюсь",
+    "expected": "fast",
+    "actual": "local",
+    "ms": 182.521,
+    "ok": false,
+    "calls": [
+      {
+        "id": 66,
+        "request_id": "1a7e46ba32b5452b8bc55228a5d4c861",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 179.355,
+        "input_tokens": 92,
+        "output_tokens": 7,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"12:00 до 13:00, люблю местную кухню, но сегодня тороплюсь\"}]",
+        "response": "{\"priority\": \"local\"}",
+        "status": "ok",
+        "created_at": "2026-12-21 09:28:08"
+      }
+    ]
+  },
+  {
+    "text": "12:00 до 13:00, хочу и быстро и местную кухню одинаково",
+    "expected": "invalid",
+    "actual": "local",
+    "ms": 156.857,
+    "ok": false,
+    "calls": [
+      {
+        "id": 67,
+        "request_id": "2b1efcfae7de48bebf2d53436854f1f9",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 153.679,
+        "input_tokens": 90,
+        "output_tokens": 10,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"12:00 до 13:00, хочу и быстро и местную кухню одинаково\"}]",
+        "response": "{\n  \"priority\": \"local\"\n}",
+        "status": "ok",
+        "created_at": "2026-12-21 09:28:08"
+      }
+    ]
+  },
+  {
+    "text": "12:00 до 13:00, спешу",
+    "expected": "fast",
+    "actual": "fast",
+    "ms": 129.678,
+    "ok": true,
+    "calls": [
+      {
+        "id": 68,
+        "request_id": "36fa94c7ad2a441cb6b6e94eceeb8eb1",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 126.45,
+        "input_tokens": 81,
+        "output_tokens": 7,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"12:00 до 13:00, спешу\"}]",
+        "response": "{\"priority\": \"fast\"}",
+        "status": "ok",
+        "created_at": "2026-12-21 09:28:08"
+      }
+    ]
+  },
+  {
+    "text": "12:00 до 13:00, обед без предпочтений",
+    "expected": "invalid",
+    "actual": "local",
+    "ms": 108.452,
+    "ok": false,
+    "calls": [
+      {
+        "id": 69,
+        "request_id": "ebcedcd3f27344c69271e1a51e307dd5",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 105.181,
+        "input_tokens": 84,
+        "output_tokens": 7,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"12:00 до 13:00, обед без предпочтений\"}]",
+        "response": "{\"priority\": \"local\"}",
+        "status": "ok",
+        "created_at": "2026-12-21 09:28:08"
+      }
+    ]
+  },
+  {
+    "text": "12:00 до 13:00, мне не важна скорость",
+    "expected": "invalid",
+    "actual": "invalid",
+    "ms": 121.308,
+    "ok": true,
+    "calls": [
+      {
+        "id": 70,
+        "request_id": "06b096bbc2284d7db55d0c5473d9c170",
+        "operation": "parse",
+        "model": "qwen2.5-0.5b",
+        "duration_ms": 117.351,
+        "input_tokens": 83,
+        "output_tokens": 7,
+        "prompt": "[{\"role\": \"system\", \"content\": \"Определи приоритет туриста. Ответ только JSON. Если важнее местная кухня, priority=local. Если важнее скорость, priority=fast. Если не сказано или неясно, priority=unknown.\"}, {\"role\": \"user\", \"content\": \"12:00 до 13:00, мне не важна скорость\"}]",
+        "response": "{\"priority\": \"unknown\"}",
+        "status": "uncertain",
+        "created_at": "2026-12-21 09:28:08"
+      }
+    ]
+  }
+]

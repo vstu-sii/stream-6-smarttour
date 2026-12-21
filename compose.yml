@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8766:8766"]
+    environment:
+      SMART_DB: /state/smart.sqlite
+      LLM_URL: http://llm:8080/v1/chat/completions
+      TRACE_CONTENT: ${TRACE_CONTENT:-0}
+    volumes:
+      - state:/state
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8766/health',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:2819eb6e66a3748779389ee00ad9fa3b70671db6f066fa259931b732b5e72c10
+    command: ["-hf","Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M","--alias","qwen2.5-0.5b","-c","2048","-np","1","-t","4","--host","0.0.0.0","--port","8080"]
+    environment:
+      LLAMA_CACHE: /models
+      HF_HOME: /models
+    volumes:
+      - weights:/models
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 60s
+volumes:
+  state: {}
+  weights: {}

@@ -1,0 +1,46 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Смарт Тур · Обед по пути</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#153e33;font:17px/1.5 system-ui}main{max-width:1020px;margin:auto;padding:3vw 24px}header{display:flex;justify-content:space-between;border-bottom:1px solid #becac1;padding-bottom:18px}h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.05em;margin:28px 0 6px}p{margin:0 0 20px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px}form,article{background:white;border-radius:22px;padding:26px;min-width:0}article{background:#123d32;color:white}h2{font-size:30px;margin:12px 0}label,summary{font-weight:600;display:block}input,select,button{display:block;width:100%;font:inherit;padding:11px;border-radius:10px;border:1px solid #bdc9bf;margin:5px 0 16px;color:inherit;background:white}button{background:#d6ee87;border:0;font-weight:bold;cursor:pointer;margin:16px 0 0}button:hover{background:#c9e369}button:disabled{opacity:.6}strong{color:#d6ee87;font-size:42px}small{display:block;margin-top:18px}details{margin-bottom:20px}summary{cursor:pointer;text-decoration:underline;text-underline-offset:5px}#hint{margin-top:12px} @media(max-width:680px){section{grid-template-columns:1fr}header{font-size:14px}}
+</style>
+<main><header><b>Смарт Тур</b><span>Волгоград · Пешком</span></header>
+<h1>Где пообедать по пути?</h1><p>Маршрут А → кафе → Б. На обед отводим 30 минут.</p>
+<details><summary>Заполнить по фразе</summary>
+<label>Сначала время выхода, затем срок и пожелание<input id="phrase" maxlength="200" value="Выхожу в 12:00, нужно успеть к 13:00, хочу местную кухню"></label>
+<button id="parse">Заполнить поля</button><div id="hint" role="status"></div></details>
+<section><form id="plan"><label>Выход из А<input name="departure" type="time" required value="12:00"></label>
+<label>Успеть в Б к<input name="deadline" type="time" required value="13:00"></label>
+<label>Что важнее<select name="priority"><option value="fast">Прийти раньше</option><option value="local">Местная кухня</option></select></label>
+<button>Подобрать кафе</button></form><article aria-live="polite" id="answer">Выбери время и нажми «Подобрать кафе».</article></section>
+<small>Учебный каталог · Три вымышленных кафе · Без учёта очередей</small></main>
+<script>
+const form=document.querySelector('form'), answer=document.querySelector('article'), hint=document.querySelector('#hint');
+async function post(path,body,target){
+ target.textContent='Подождите…';
+ const controls=document.querySelectorAll('button,input,select');
+ controls.forEach(x=>x.disabled=true);
+ try{
+ const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(28000)});
+ const data=await r.json();
+ if(r.status===422){target.textContent=data.message;return}
+ if(!r.ok)throw Error();
+ return data;
+ }catch{target.textContent=path==='/parse'?'Разбор недоступен. Заполни поля вручную.':'Сервис недоступен. Попробуй ещё раз.'}
+ finally{controls.forEach(x=>x.disabled=false)}
+}
+document.querySelector('#parse').onclick=async()=>{
+ const q=await post('/parse',{text:document.querySelector('#phrase').value},hint);
+ if(q){for(const k of ['departure','deadline','priority'])form.elements[k].value=q[k];
+ hint.textContent='Проверь время и приоритет перед расчётом.';answer.textContent='Подтверди выбор кнопкой «Подобрать кафе».'}
+};
+form.oninput=()=>answer.textContent='Параметры изменились. Подбери кафе заново.';
+form.onsubmit=async e=>{
+ e.preventDefault();const c=await post('/recommend',Object.fromEntries(new FormData(form)),answer);
+ if(!c)return;
+ if(c.status==='empty'){answer.textContent='Нет подходящего кафе. С учётом часов работы, дороги и 30 минут на обед успеть не получится. Измени время.';return}
+ const why={fastest:'Самое раннее прибытие.',local:'Подходит по кухне и времени.',fallback:'Местная кухня не подходит по времени. Предлагаем самый быстрый вариант.'};
+ answer.replaceChildren();
+ for(const [tag,msg] of [['div','Рекомендуем'],['h2',c.name],['p','Обед с '+c.start+' до '+c.end],['div','Прибытие в Б'],['strong',c.arrival],['p','Запас времени — '+c.spare+' мин'],['div',why[c.reason]]]){
+ const el=document.createElement(tag);el.textContent=msg;answer.append(el)}
+};
+</script></html>
