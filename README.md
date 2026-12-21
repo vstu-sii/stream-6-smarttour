@@ -2,6 +2,12 @@
 
 Турист выбирает кафе между точками А и Б. Дорога в обе стороны разная, обед занимает 30 минут. Три заведения и времена переходов вымышлены. Город демонстрации — Волгоград.
 
+## [Открыть публичный прототип SmartTour](https://smarttour-volga-lunch.robustpesto513.chatgpt.site)
+
+Выбери выход в 12:00, срок 13:00 и местную кухню. Ожидается прибытие в 12:57 с запасом 3 минуты.
+
+Веб-версия использует JavaScript API, правила подбора и базу D1 (SQLite). Фразы разбираются по ключевым словам. Для проверки Qwen и трассировки запусти полную версию через Docker.
+
 ## Запуск
 
 В корне репозитория с работающим Docker Compose v2 выполни:
@@ -20,7 +26,7 @@ docker compose up -d --build --wait --wait-timeout 360
 
 ## Как устроено
 
-frontend/index.html отправляет HTTP-запросы в backend/routers/ai.py. Время берётся из двух отметок ЧЧ:ММ в порядке выхода и срока. В /parse локальная Qwen предлагает приоритет. В /recommend модуль ml/models/baseline.py читает каталог SQLite через backend/models/store.py и применяет правила smart_tour.py. SQL-миграции database/schema.sql и migrations/002.sql применяются при старте. Результаты и трассы хранятся в томе state в разных таблицах. Сеть не нужна для самого расчёта. Публичный адрес MVP ещё не настроен. [Заглушка ЛР 1](https://courageous-torte-fbeda5.netlify.app/) показывает только описание.
+frontend/index.html отправляет HTTP-запросы в backend/routers/ai.py. Время берётся из двух отметок ЧЧ:ММ в порядке выхода и срока. В /parse локальная Qwen предлагает приоритет. В /recommend модуль ml/models/baseline.py читает каталог SQLite через backend/models/store.py и применяет правила smart_tour.py. SQL-миграции database/schema.sql и migrations/002.sql применяются при старте. Результаты и трассы хранятся в томе state в разных таблицах. Сеть не нужна для самого расчёта. [Заглушка ЛР 1](https://courageous-torte-fbeda5.netlify.app/) показывает только описание.
 
 ## Проверки
 
