@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Смарт Тур · Обед по пути</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#153e33;font:17px/1.5 system-ui}main{max-width:980px;margin:auto;padding:5vw 24px}header{display:flex;justify-content:space-between;border-bottom:1px solid #becac1;padding-bottom:18px}h1{font-size:clamp(36px,6vw,66px);letter-spacing:-.05em;margin:40px 0 8px}p{margin:0 0 24px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px}form,article{background:white;border-radius:22px;padding:30px}article{background:#123d32;color:white}h2{font-size:32px;margin:12px 0}label{display:block;font-weight:600}input,select,button{display:block;width:100%;font:inherit;padding:12px;border-radius:10px;border:1px solid #bdc9bf;margin:5px 0 16px;color:inherit;background:white}button{background:#d6ee87;border:0;font-weight:bold;cursor:pointer;margin:24px 0 0}strong{color:#d6ee87;font-size:42px}small{display:block;margin-top:24px} @media(max-width:680px){section{grid-template-columns:1fr}}
+</style>
+<main><header><b>Смарт Тур</b><span>Волгоград · Пешком</span></header>
+<h1>Где пообедать по пути?</h1><p>Маршрут А → кафе → Б. На обед отводим 30 минут.</p>
+<section><form id="plan"><label>Выход из А<input name="departure" type="time" required value="12:00"></label>
+<label>Успеть в Б к<input name="deadline" type="time" required value="13:00"></label>
+<label>Что важнее<select name="priority"><option value="fast">Прийти раньше</option><option value="local">Местная кухня</option></select></label>
+<button>Подобрать кафе</button></form><article aria-live="polite" id="answer">Выбери время и нажми «Подобрать кафе».</article></section>
+<small>Учебный прототип · Три вымышленных кафе · Без учёта очередей</small></main>
+<script>
+const form=document.querySelector('form'), answer=document.querySelector('article');
+const mins=s=>Number(s.slice(0,2))*60+Number(s.slice(3)), time=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+form.onsubmit=async e=>{
+ e.preventDefault();const q=Object.fromEntries(new FormData(form)),start=mins(q.departure),limit=mins(q.deadline);
+ if(limit<=start){answer.textContent='Укажи срок позже выхода в тот же день.';return}
+ try{
+ const cafes=await (await fetch('/data/cafes.json')).json();
+ const c=cafes.filter(x=>start+x.to>=mins(x.opens)&&start+x.to+30<=mins(x.closes)&&start+x.to+30+x.from<=limit)
+ .sort((a,b)=>(q.priority==='local'?Number(b.local)-Number(a.local):0)||a.to+a.from-b.to-b.from||a.id.localeCompare(b.id))[0];
+ if(!c){answer.textContent='Нет подходящего кафе. С учётом часов работы, дороги и 30 минут на обед успеть не получится. Измени время.';return}
+ const t=start+c.to, end=t+30+c.from;
+ answer.replaceChildren();
+ for(const [tag,msg] of [['div','Рекомендуем'],['h2',c.name],['p',c.to+' мин до кафе · Обед '+time(t)+'–'+time(t+30)+' · '+c.from+' мин до Б'],['div','Прибытие в Б'],['strong',time(end)],['p','Запас времени — '+(limit-end)+' мин'],['div',q.priority==='fast'?'Самое раннее прибытие.':c.local?'Подходит по кухне и времени.':'Местная кухня не подходит по времени. Предлагаем самый быстрый вариант.']]){
+ const el=document.createElement(tag);el.textContent=msg;answer.append(el)}
+ }catch{answer.textContent='Каталог недоступен. Повтори попытку.'}
+};
+</script></html>

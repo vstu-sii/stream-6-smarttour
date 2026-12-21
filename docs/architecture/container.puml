@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+Person(tourist, "Турист")
+System_Boundary(smarttour, "Смарт Тур") {
+  Container(ui, "Интерфейс", "HTML, JS, Python", "Ввод, предварительный расчёт и показ результата")
+  Container(api, "API каталога", "Python", "Доступ к маршруту и кафе")
+  ContainerDb(state, "Каталог", "SQLite", "Маршрут, кафе и времена пути")
+}
+Rel(tourist, ui, "Планирует обед", "HTTP 8800")
+Rel(ui, api, "Запрашивает каталог", "HTTP 8801")
+Rel(api, state, "Читает данные и применяет миграцию", "SQL")
+@enduml

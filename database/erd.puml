@@ -1,0 +1,25 @@
+@startuml
+entity route {
+ * id : TEXT <<PK>>
+ --
+ origin : TEXT
+ destination : TEXT
+}
+entity cafe {
+ * id : TEXT <<PK>>
+ --
+ name : TEXT
+ local : BOOLEAN
+ opens : HH:MM
+ closes : HH:MM
+}
+entity leg {
+ * route_id : TEXT <<PK,FK>>
+ * cafe_id : TEXT <<PK,FK>>
+ --
+ walk_in : INTEGER
+ walk_out : INTEGER
+}
+route ||--o{ leg
+cafe ||--o{ leg
+@enduml

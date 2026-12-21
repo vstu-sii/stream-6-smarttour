@@ -1,0 +1,5 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS route(id TEXT PRIMARY KEY NOT NULL, origin TEXT NOT NULL, destination TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS cafe(id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, local INTEGER NOT NULL CHECK(local IN (0,1)), opens TEXT NOT NULL, closes TEXT NOT NULL CHECK(opens<closes));
+CREATE TABLE IF NOT EXISTS leg(route_id TEXT REFERENCES route(id) NOT NULL, cafe_id TEXT REFERENCES cafe(id) NOT NULL, walk_in INTEGER NOT NULL CHECK(walk_in>=0), walk_out INTEGER NOT NULL CHECK(walk_out>=0), PRIMARY KEY(route_id,cafe_id));
+PRAGMA user_version=1;

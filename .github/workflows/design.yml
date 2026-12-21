@@ -1,0 +1,20 @@
+name: SmartTour design
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npx --yes aact@3.0.0-beta.29 check
+      - run: python3 -m unittest discover -s tests -v
+      - run: docker compose -f compose.dev.yml up -d --wait --wait-timeout 120
+      - run: |
+          curl -fsS http://127.0.0.1:8800/ | grep 'Смарт Тур'
+          curl -fsS http://127.0.0.1:8800/data/cafes.json | python3 -c 'import json,sys; assert len(json.load(sys.stdin))==3'
+      - if: always()
+        run: docker compose -f compose.dev.yml down
