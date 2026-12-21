@@ -1,11 +1,41 @@
 openapi: 3.0.3
 info:
   title: SmartTour Recommendation API
-  version: 0.2.0
+  version: 0.3.0
 paths:
+  /parse:
+    post:
+      operationId: parsePreference
+      summary: Предложить поля для ручной проверки
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [text]
+              properties:
+                text: {type: string, maxLength: 200}
+      responses:
+        '200':
+          description: Предложение для подтверждения
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [departure, deadline, priority]
+                properties:
+                  departure: {$ref: '#/components/schemas/Time'}
+                  deadline: {$ref: '#/components/schemas/Time'}
+                  priority: {type: string, enum: [fast, local]}
+        '422':
+          description: Уточнить время или приоритет
+        '503':
+          description: Модель недоступна, заполнить вручную
   /recommend:
     post:
-      summary: Выбрать кафе по пути из А в Б (контракт ЛР 3)
+      summary: Выбрать кафе по пути из А в Б
       operationId: recommend
       requestBody:
         required: true
@@ -32,6 +62,10 @@ paths:
                     required: [status, cafeId, arrival, reason]
                     properties:
                       status: {type: string, enum: [ok]}
+                      name: {type: string}
+                      start: {$ref: '#/components/schemas/Time'}
+                      end: {$ref: '#/components/schemas/Time'}
+                      spare: {type: integer, minimum: 0}
                       cafeId: {type: string, enum: [local, lunch, quick]}
                       arrival: {$ref: '#/components/schemas/Time'}
                       reason: {type: string, enum: [fastest, local, fallback]}

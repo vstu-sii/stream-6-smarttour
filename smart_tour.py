@@ -30,13 +30,14 @@ class Stop:
     arrival: int
 
 
-def recommend(departure, deadline, priority):
+def recommend(departure, deadline, priority, cafes=None):
     start, limit = minutes(departure), minutes(deadline)
     if start >= limit:
         raise ValueError("Срок прибытия должен быть позже отправления в тот же день.")
     if priority not in ("fast", "local"):
         raise ValueError("Выбери один из двух приоритетов.")
-    cafes = json.loads((ROOT / "data/cafes.json").read_text(encoding="utf-8"))
+    if cafes is None:
+        cafes = json.loads((ROOT / "data/cafes.json").read_text(encoding="utf-8"))
     options = []
     for cafe in cafes:
         lunch_start = start + cafe["to"]

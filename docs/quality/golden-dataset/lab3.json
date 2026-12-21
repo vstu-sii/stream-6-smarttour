@@ -1,0 +1,366 @@
+[
+  {
+    "uc": "UC1",
+    "departure": "12:00",
+    "deadline": "13:00",
+    "priority": "fast",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC2",
+    "departure": "12:00",
+    "deadline": "13:00",
+    "priority": "local",
+    "expected": "local"
+  },
+  {
+    "uc": "UC1",
+    "departure": "12:00",
+    "deadline": "12:57",
+    "priority": "fast",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC2",
+    "departure": "12:00",
+    "deadline": "12:57",
+    "priority": "local",
+    "expected": "local"
+  },
+  {
+    "uc": "UC1",
+    "departure": "12:00",
+    "deadline": "12:56",
+    "priority": "fast",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC3",
+    "departure": "12:00",
+    "deadline": "12:56",
+    "priority": "local",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC1",
+    "departure": "12:00",
+    "deadline": "12:50",
+    "priority": "fast",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC3",
+    "departure": "12:00",
+    "deadline": "12:50",
+    "priority": "local",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC4",
+    "departure": "12:00",
+    "deadline": "12:49",
+    "priority": "fast",
+    "expected": null
+  },
+  {
+    "uc": "UC4",
+    "departure": "12:00",
+    "deadline": "12:49",
+    "priority": "local",
+    "expected": null
+  },
+  {
+    "uc": "UC4",
+    "departure": "12:00",
+    "deadline": "12:45",
+    "priority": "fast",
+    "expected": null
+  },
+  {
+    "uc": "UC4",
+    "departure": "12:00",
+    "deadline": "12:45",
+    "priority": "local",
+    "expected": null
+  },
+  {
+    "uc": "UC1",
+    "departure": "11:00",
+    "deadline": "11:41",
+    "priority": "fast",
+    "expected": "quick"
+  },
+  {
+    "uc": "UC3",
+    "departure": "11:00",
+    "deadline": "11:41",
+    "priority": "local",
+    "expected": "quick"
+  },
+  {
+    "uc": "UC4",
+    "departure": "11:00",
+    "deadline": "11:40",
+    "priority": "fast",
+    "expected": null
+  },
+  {
+    "uc": "UC4",
+    "departure": "11:00",
+    "deadline": "11:40",
+    "priority": "local",
+    "expected": null
+  },
+  {
+    "uc": "UC1",
+    "departure": "11:00",
+    "deadline": "11:57",
+    "priority": "fast",
+    "expected": "quick"
+  },
+  {
+    "uc": "UC2",
+    "departure": "11:00",
+    "deadline": "11:57",
+    "priority": "local",
+    "expected": "local"
+  },
+  {
+    "uc": "UC1",
+    "departure": "11:50",
+    "deadline": "12:50",
+    "priority": "fast",
+    "expected": "quick"
+  },
+  {
+    "uc": "UC2",
+    "departure": "11:50",
+    "deadline": "12:50",
+    "priority": "local",
+    "expected": "local"
+  },
+  {
+    "uc": "UC1",
+    "departure": "11:51",
+    "deadline": "12:51",
+    "priority": "fast",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC2",
+    "departure": "11:51",
+    "deadline": "12:51",
+    "priority": "local",
+    "expected": "local"
+  },
+  {
+    "uc": "UC1",
+    "departure": "10:48",
+    "deadline": "11:48",
+    "priority": "fast",
+    "expected": "local"
+  },
+  {
+    "uc": "UC2",
+    "departure": "10:48",
+    "deadline": "11:48",
+    "priority": "local",
+    "expected": "local"
+  },
+  {
+    "uc": "UC4",
+    "departure": "10:47",
+    "deadline": "12:07",
+    "priority": "fast",
+    "expected": null
+  },
+  {
+    "uc": "UC4",
+    "departure": "10:47",
+    "deadline": "12:07",
+    "priority": "local",
+    "expected": null
+  },
+  {
+    "uc": "UC1",
+    "departure": "10:52",
+    "deadline": "11:52",
+    "priority": "fast",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC2",
+    "departure": "10:52",
+    "deadline": "11:52",
+    "priority": "local",
+    "expected": "local"
+  },
+  {
+    "uc": "UC1",
+    "departure": "10:55",
+    "deadline": "11:55",
+    "priority": "fast",
+    "expected": "quick"
+  },
+  {
+    "uc": "UC2",
+    "departure": "10:55",
+    "deadline": "11:55",
+    "priority": "local",
+    "expected": "local"
+  },
+  {
+    "uc": "UC1",
+    "departure": "14:18",
+    "deadline": "15:18",
+    "priority": "fast",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC2",
+    "departure": "14:18",
+    "deadline": "15:18",
+    "priority": "local",
+    "expected": "local"
+  },
+  {
+    "uc": "UC1",
+    "departure": "14:19",
+    "deadline": "15:19",
+    "priority": "fast",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC3",
+    "departure": "14:19",
+    "deadline": "15:19",
+    "priority": "local",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC1",
+    "departure": "14:22",
+    "deadline": "15:22",
+    "priority": "fast",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC3",
+    "departure": "14:22",
+    "deadline": "15:22",
+    "priority": "local",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC4",
+    "departure": "14:23",
+    "deadline": "15:43",
+    "priority": "fast",
+    "expected": null
+  },
+  {
+    "uc": "UC4",
+    "departure": "14:23",
+    "deadline": "15:43",
+    "priority": "local",
+    "expected": null
+  },
+  {
+    "uc": "UC1",
+    "departure": "14:00",
+    "deadline": "14:59",
+    "priority": "fast",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC2",
+    "departure": "14:00",
+    "deadline": "14:59",
+    "priority": "local",
+    "expected": "local"
+  },
+  {
+    "uc": "UC5",
+    "departure": "12:00",
+    "deadline": "12:00",
+    "priority": "fast",
+    "expected": "invalid"
+  },
+  {
+    "uc": "UC5",
+    "departure": "13:00",
+    "deadline": "12:00",
+    "priority": "local",
+    "expected": "invalid"
+  },
+  {
+    "uc": "UC5",
+    "departure": "24:00",
+    "deadline": "13:00",
+    "priority": "local",
+    "expected": "invalid"
+  },
+  {
+    "uc": "UC5",
+    "departure": "12:00",
+    "deadline": "12:60",
+    "priority": "fast",
+    "expected": "invalid"
+  },
+  {
+    "uc": "UC5",
+    "departure": "12:00",
+    "deadline": "13:00",
+    "priority": "x",
+    "expected": "invalid"
+  },
+  {
+    "uc": "UC1",
+    "departure": "12:00",
+    "deadline": "12:55",
+    "priority": "fast",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC3",
+    "departure": "12:00",
+    "deadline": "12:55",
+    "priority": "local",
+    "expected": "lunch"
+  },
+  {
+    "uc": "UC5",
+    "departure": "12:00",
+    "deadline": "11:45",
+    "priority": "fast",
+    "expected": "invalid"
+  },
+  {
+    "uc": "UC4",
+    "departure": "10:54",
+    "deadline": "11:35",
+    "priority": "fast",
+    "expected": null
+  },
+  {
+    "uc": "UC1",
+    "departure": "11:50",
+    "deadline": "12:31",
+    "priority": "fast",
+    "expected": "quick"
+  },
+  {
+    "uc": "UC4",
+    "departure": "11:51",
+    "deadline": "12:32",
+    "priority": "fast",
+    "expected": null
+  },
+  {
+    "uc": "UC1",
+    "departure": "14:22",
+    "deadline": "15:12",
+    "priority": "fast",
+    "expected": "lunch"
+  }
+]
