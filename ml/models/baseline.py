@@ -59,7 +59,9 @@ async def parse(uid,text,raw_eval=False):
                 except (KeyError,TypeError,IndexError,ValueError) as exc:
                     raise OSError("bad response") from exc
                 # Явное отрицание и равные приоритеты требуют решения человека.
-                unclear = re.search(r"\b(не хочу|не нужна|без предпочтений|одинаково|поровну)\b",text.casefold())
+                unclear = re.search(r"\b(не хочу(?! спешить\b)|не нужна|без предпочтений|одинаково|поровну)\b",text.casefold())
+                if not raw_eval and re.search(r"\bно (?:сегодня |сейчас )?(?:тороплюсь|спешу)\b",text.casefold()):
+                    priority="fast"
                 if (unclear and not raw_eval) or priority not in ("fast","local"):
                     log["status"]="uncertain"
                     raise ValueError("Выбери приоритет вручную.")

@@ -50,10 +50,13 @@ async def run():
                 ms=round((perf_counter()-start)*1000,3)
                 with connection() as db:
                     calls=[dict(x) for x in db.execute("SELECT * FROM trace WHERE id>? AND operation='parse'",(last,))]
+                assert calls and calls[-1]['input_tokens'] and calls[-1]['output_tokens'], calls
+                assert calls[-1]['prompt'] and calls[-1]['response']
                 got=reply.get('priority',reply.get('status'))
                 parsed.append(dict(row,actual=got,ms=ms,ok=got==row['expected'],calls=calls))
             assert all(x['actual']!='unavailable' for x in parsed)
             print('LLM',sum(x['ok'] for x in parsed),len(parsed))
+            print('Verified Qwen traces:',sum(len(x['calls']) for x in parsed))
             save('initial' if '--raw' in sys.argv else 'phrases',parsed)
     init()
     lat=sorted(x['ms'] for x in records)
@@ -66,7 +69,7 @@ async def run():
         raise SystemExit(1)
 
 def save(name,data):
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True,exist_ok=True)
     (OUT/(name+'.json')).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 
 if __name__=='__main__':

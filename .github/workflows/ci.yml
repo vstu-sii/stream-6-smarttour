@@ -16,6 +16,13 @@ jobs:
           docker compose up -d --build --wait --wait-timeout 360
           curl --fail --retry 5 --retry-connrefused http://127.0.0.1:8766/health
           docker compose exec -T app python -m tests.evals.run --llm
+      - name: Check browser scenarios and trace dashboard
+        run: |
+          npm install --no-save playwright-core@1.56.1
+          npx playwright-core install chromium --only-shell
+          node tests/evals/e2e.cjs
+          docker compose exec -T app python -m ml.tracing.dashboard /tmp/traces.html
+          docker compose exec -T app grep -q qwen2.5 /tmp/traces.html
       - name: Stop Docker Compose
         if: always()
         run: docker compose down
