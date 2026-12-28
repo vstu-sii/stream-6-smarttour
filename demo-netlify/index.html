@@ -1,0 +1,97 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Смарт Тур · Кафе по пути</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#153e33;font:16px/1.45 system-ui}main{max-width:1020px;margin:auto;padding:3vw 24px}header{display:flex;justify-content:space-between;border-bottom:1px solid #becac1;padding-bottom:18px}h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.05em;margin:28px 0 6px}p{margin:0 0 20px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px}form,article{background:white;border-radius:22px;padding:26px;min-width:0}article{background:#123d32;color:white}h2{font-size:30px;margin:12px 0}label,summary{font-weight:600;display:block}input,select,button{display:block;width:100%;font:inherit;padding:11px;border-radius:10px;border:1px solid #bdc9bf;margin:5px 0 16px;color:inherit;background:white}button{background:#d6ee87;border:0;font-weight:bold;cursor:pointer;margin:16px 0 0}button:hover{background:#c9e369}button:disabled{opacity:.6}strong{color:#d6ee87;font-size:42px}small{display:block;margin-top:18px}details{margin-bottom:20px}summary{cursor:pointer;text-decoration:underline;text-underline-offset:5px}#hint{margin-top:12px} @media(max-width:680px){section{grid-template-columns:1fr}header{font-size:14px}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}input,select{min-width:0;height:49px}label{min-width:0}article{display:flex;flex-direction:column;justify-content:center;gap:6px;background:radial-gradient(circle at 110% -10%,#397654,transparent 58%),#123d32}article p{margin:0 0 8px}article h2{line-height:1.15}aside{border-top:1px solid #becac1;margin-top:24px;padding-top:16px}aside div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;font-size:15px}aside span{white-space:nowrap}header b{font-size:21px;letter-spacing:-.04em}header{align-items:center}header b:before{content:'↗';background:#d6ee87;border-radius:50%;padding:2px 6px;margin-right:8px}h1{line-height:1.1;margin-bottom:12px}summary{display:list-item}button{min-height:50px} @media(max-width:500px){main{padding:18px 14px}form,article{padding:18px}.pair label,aside div{font-size:14px}input,select{font-size:16px}header b{font-size:17px}header span{font-size:13px}} </style>
+<main><header><b>Смарт Тур</b><span>Волгоград · Пешком</span></header>
+<h1>Где поесть по пути?</h1><p>Укажи время выхода и прибытия. Учтём дорогу пешком и время в заведении и бюджет.</p>
+<details><summary>Заполнить по фразе</summary>
+<label>Укажи выход и срок в формате ЧЧ:ММ. Добавь «быстрее» или «местная кухня».<input id="phrase" maxlength="200" value="Выхожу в 18:00, нужно успеть к 19:00, хочу местную кухню"></label>
+<button id="parse">Заполнить поля</button><div id="hint" role="status"></div></details>
+<section><form id="plan"><div class="pair"><label>Выход из А<input name="departure" type="time" required value="18:00"></label>
+<label>Успеть в Б к<input name="deadline" type="time" required value="19:00"></label>
+</div><label>Время в заведении<select name="duration"><option value="15" >15 мин</option><option value="30" selected>30 мин</option><option value="45" >45 мин</option><option value="60" >60 мин</option><option value="90" >90 мин</option></select></label><label>Бюджет на человека<select name="budget"><option value="0">Без ограничения</option><option value="500">До 500 ₽</option><option value="800">До 800 ₽</option><option value="1000">До 1 000 ₽</option></select></label><label>Что важнее<select name="priority"><option value="fast">Прийти раньше</option><option value="local">Местная кухня</option></select></label>
+<button>Найти место</button></form><article aria-live="polite" id="answer"><h2>А → кафе → Б</h2>Здесь появятся время в пути, подходящее заведение и запас до прибытия.</article></section><aside><b>На маршруте · без перерывов</b><div>Ресторан «Берег»<span>10:00 – 23:00</span></div><div>Местная кухня<span>09:00 – 22:00</span></div><div>Быстрое кафе<span>07:00 – 22:00</span></div></aside>
+<small>Веб-версия · Разбор по ключевым словам · Учебный каталог · Условные цены и графики · Ожидание открытия до 15 мин · Без учёта очередей</small></main>
+<div id="offline" role="status" style="text-align:center;padding:12px"></div><script>
+const cafes=[{"id": "lunch", "name": "Ресторан «Берег»", "to": 8, "from": 12, "opens": "10:00", "closes": "23:00", "local": false, "price": 950}, {"id": "local", "name": "Местная кухня", "to": 12, "from": 15, "opens": "09:00", "closes": "22:00", "local": true, "price": 650}, {"id": "quick", "name": "Быстрое кафе", "to": 5, "from": 6, "opens": "07:00", "closes": "22:00", "local": false, "price": 350}];
+const minutes=s=>typeof s==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(s)?+s.slice(0,2)*60 + +s.slice(3):NaN;
+const clock=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+const json=(data,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"no-store"}});
+const invalid=message=>json({status:"invalid",message},422);
+function parse(text){
+ if(typeof text!=="string"||text.length>200)return invalid("До 200 символов.");
+ const t=text.toLowerCase(), times=t.match(/(?<!\d)\d\d:\d\d(?!\d)/g)||[];
+ if(times.length!==2||!(minutes(times[0])<minutes(times[1])))return invalid("Сначала укажи выход, затем срок в формате ЧЧ:ММ.");
+ const fast=/быстр|спеш|тороп|скорост|раньш/.test(t.replace(/не хочу спешить/g,""));
+ const local=/местн|регион|волгоградск/.test(t);
+ const urgent=/но (?:сегодня |сейчас )?(тороплюсь|спешу)/.test(t);
+ if(/не хочу(?! спешить)|не нужн|без предпочтений|одинаково|поровну|не важна скорость/.test(t)||(!urgent&&fast===local))return invalid("Выбери приоритет вручную.");
+ return json({departure:times[0],deadline:times[1],priority:urgent||fast?"fast":"local"});
+}
+function choose(a,b,p,d,budget){
+ const rows=cafes.filter(c=>!budget||c.price<=budget).map(c=>{
+ const start=Math.max(a+c.to,minutes(c.opens));
+ return {...c,start,wait:start-a-c.to,end:start+d,arrival:start+d+c.from}
+ }).filter(c=>c.wait<=15)
+ .filter(c=>c.start>=minutes(c.opens)&&c.end<=minutes(c.closes)&&c.arrival<=b)
+ .sort((x,y)=>(p==="local"?Number(y.local)-Number(x.local):0)||x.arrival-y.arrival||x.id.localeCompare(y.id));
+ const c=rows[0];
+ return c?{status:"ok",price:c.price,wait:c.wait,others:rows.slice(1).map(x=>({name:x.name,price:x.price,arrival:clock(x.arrival),wait:x.wait})),to:c.to,from:c.from,cafeId:c.id,name:c.name,start:clock(c.start),end:clock(c.end),arrival:clock(c.arrival),spare:b-c.arrival,reason:p==="fast"?"fastest":c.local?"local":"fallback"}:{status:"empty",reason:"no_feasible_stop",message:whyEmpty(a,b,d,budget)};
+}
+function whyEmpty(a,b,d,budget){
+ const slots=cafes.filter(c=>(!budget||c.price<=budget)&&a+c.to+15>=minutes(c.opens)&&Math.max(a+c.to,minutes(c.opens))+d<=minutes(c.closes));
+ if(!slots.length&&budget)return 'В этом бюджете нет открытого заведения на выбранное время. Проверь график или измени бюджет.';
+ if(!slots.length)return 'При таком времени выхода заведения ещё закрыты или визит закончится после закрытия. Проверь часы работы ниже.';
+ const earliest=Math.min(...slots.map(c=>Math.max(a+c.to,minutes(c.opens))+d+c.from));
+ return 'Не хватает '+(earliest-b)+' мин. Самое раннее прибытие в Б — '+clock(earliest)+'. Сдвинь срок или сократи время в заведении.';
+}
+
+async function localResult(path,body,target){
+ document.getElementById('offline').textContent='Сервер недоступен. Расчёт на устройстве, без записи в базу.';
+ if(path==='/parse'){
+ const data=await parse(body.text).json();
+ if(data.message){target.textContent=data.message;return}
+ return data;
+ }
+ const a=minutes(body.departure),b=minutes(body.deadline);
+ if(!(a<b)){target.textContent='Укажи прибытие позже выхода в тот же день.';return}
+ return choose(a,b,body.priority,Number(body.duration),Number(body.budget));
+}
+
+const form=document.querySelector('form'), answer=document.querySelector('article'), hint=document.querySelector('#hint');
+async function post(path,body,target){
+ target.textContent='Подождите…';
+ const controls=document.querySelectorAll('button,input,select');
+ controls.forEach(x=>x.disabled=true);
+ try{
+ const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(9000)});
+ const data=await r.json();
+ if(r.status===422){target.textContent=data.message;return}
+ if(!r.ok)throw Error();
+ document.getElementById('offline').textContent='';return data;
+ }catch{return await localResult(path,body,target)}
+ finally{controls.forEach(x=>x.disabled=false)}
+}
+document.querySelector('#parse').onclick=async()=>{
+ const q=await post('/parse',{text:document.querySelector('#phrase').value},hint);
+ if(q){for(const k of ['departure','deadline','priority'])form.elements[k].value=q[k];
+ hint.textContent='Проверь время и приоритет перед расчётом.';answer.textContent='Подтверди выбор кнопкой «Найти место».'}
+};
+form.oninput=()=>answer.textContent='Параметры изменились. Нажми «Найти место».';
+form.onsubmit=async e=>{
+ e.preventDefault();const c=await post('/recommend',Object.fromEntries(new FormData(form)),answer);
+ if(!c)return;
+ if(innerWidth<=680)answer.scrollIntoView({block:'nearest'});
+ if(c.status==='empty'){answer.textContent=c.message;return}
+ const why={fastest:'Самое раннее прибытие.',local:'Подходит по кухне и времени.',fallback:'Местная кухня не подходит по заданным условиям. Предлагаем самый быстрый вариант.'};
+ answer.replaceChildren();
+ for(const [tag,msg] of [['div','Пешком до заведения · '+c.to+' мин'],['h2',c.name],['p','В заведении с '+c.start+' до '+c.end],['div','Ещё '+c.from+' мин пешком до Б'],['strong',c.arrival],['div','Прибытие в Б'],['p','Запас времени — '+c.spare+' мин'],['div',why[c.reason]]]){
+ const el=document.createElement(tag);el.textContent=msg;answer.append(el)}
+ const info=document.createElement('p');info.textContent='Ориентир по цене · '+c.price+' ₽'+(c.wait?' · До открытия '+c.wait+' мин':'');answer.append(info);
+ if(c.others.length){
+ const title=document.createElement('b');title.textContent='Другие варианты';answer.append(title);
+ for(const x of c.others){const line=document.createElement('div');line.style.cssText='border-top:1px solid #ffffff44;padding:10px 0';line.textContent=x.name+' · '+x.price+' ₽ · в Б к '+x.arrival+(x.wait?' · ожидание '+x.wait+' мин':'');answer.append(line)}
+ }
+};
+</script></html>
