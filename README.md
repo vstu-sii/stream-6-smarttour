@@ -4,7 +4,7 @@
 
 |Раздел|Материалы|
 |---|---|
-|Проверка продукта|[Приёмка и план](docs/acceptance.md) · [North Star](docs/north-star.md) · [Сценарий показа](docs/demo-narrative.md)|
+|Проверка продукта|[Приёмка и план](docs/acceptance.md) · [North Star](docs/north-star.md) · [Сценарий показа](docs/demo-narrative.md) · [Слайды](docs/SmartTour-Lab5.pdf)|
 |Модель|[Метрики](docs/ml-final-metrics.md) · [Вклад правил](docs/experiments/lab5.md) · [Ноутбук](docs/experiments/lab5.ipynb) · [Запуск релиза](docs/ml-documentation.md)|
 |Надёжность|[Нагрузка](docs/load-testing.md) · [Отказы](docs/failure-scenarios.md) · [Доступность сайта](docs/reliability.md)|
 |Качество|[Итоги](docs/quality/final-quality-report.md) · [Защита](docs/quality/final-security-report.md) · [Материалы для демо](docs/quality/trust-facts.md) · [Выгрузки](docs/experiments/results/lab5/)|
