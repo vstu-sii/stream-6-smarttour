@@ -21,8 +21,8 @@ async def run():
             assert n==(1 if enabled else 3) and t
             rows["cached" if enabled else "cold"]=dict(calls=n,tokens=t)
     print(rows)
-    Path("docs/experiments/results").mkdir(parents=True,exist_ok=True)
-    Path("docs/experiments/results/cost.json").write_text(json.dumps(rows,indent=2))
+    Path("docs/experiments/results/lab5").mkdir(parents=True,exist_ok=True)
+    Path("docs/experiments/results/lab5/cost.json").write_text(json.dumps(rows,indent=2))
 
 if __name__=="__main__":
     with tempfile.TemporaryDirectory() as d:

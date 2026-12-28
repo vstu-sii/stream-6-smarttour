@@ -23,7 +23,7 @@ const assert=require('node:assert/strict');
  await p.click('form button');
  await p.waitForSelector('article strong');
  assert.equal(await p.innerText('article strong'),'12:57');
- await p.screenshot({path:'docs/experiments/results/prototype.png',fullPage:true});
+ await p.screenshot({path:'docs/experiments/results/lab5/prototype.png',fullPage:true});
  await p.route('**/recommend',route=>route.abort());
  await p.click('form button');
  await p.waitForFunction(()=>document.querySelector('article').textContent.includes('недоступен'));

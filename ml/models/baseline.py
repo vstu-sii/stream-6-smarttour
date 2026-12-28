@@ -30,7 +30,7 @@ PROMPT=(ROOT/"ml/prompts_v2/A.txt").read_text(encoding="utf8").strip()
 SCHEMA={"type":"object","properties":{"priority":{"type":"string","enum":["fast","local","unknown"]}},
         "required":["priority"],"additionalProperties":False}
 
-async def parse(uid,text,raw_eval=False):
+async def parse(uid,text,raw_eval=False,*,ambiguity=True,urgency=True):
     if not isinstance(text,str) or len(text)>200:
         raise ValueError("Нужна фраза до 200 символов.")
     validate(text)
@@ -60,9 +60,9 @@ async def parse(uid,text,raw_eval=False):
                     raise OSError("bad response") from exc
                 # Явное отрицание и равные приоритеты требуют решения человека.
                 unclear = re.search(r"\b(не хочу(?! спешить\b)|не нужна|без предпочтений|одинаково|поровну)\b",text.casefold())
-                if not raw_eval and re.search(r"\bно (?:сегодня |сейчас )?(?:тороплюсь|спешу)\b",text.casefold()):
+                if urgency and not raw_eval and re.search(r"\bно (?:сегодня |сейчас )?(?:тороплюсь|спешу)\b",text.casefold()):
                     priority="fast"
-                if (unclear and not raw_eval) or priority not in ("fast","local"):
+                if (ambiguity and unclear and not raw_eval) or priority not in ("fast","local"):
                     log["status"]="uncertain"
                     raise ValueError("Выбери приоритет вручную.")
                 log["status"]="ok"

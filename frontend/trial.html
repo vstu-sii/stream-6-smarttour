@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Смарт Тур · Пять маршрутов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153e33;background:#f6f5ee;font:17px/1.5 system-ui}
+main{width:min(1120px,96%);margin:2vh auto}section{border-radius:20px;padding:20px 26px;background:#123d32;color:#fff}
+h1{font-size:clamp(22px,3vw,30px);margin:0}p{margin:8px 0 16px}
+button,a,select{font:inherit;border:0;border-radius:10px;padding:10px 15px;background:#d6ee87;color:#153e33;cursor:pointer}
+select{background:white;margin:0 10px 5px 0}output{color:#d6ee87;float:right;font-weight:700}
+iframe{width:100%;height:72vh;border:none}button:disabled{opacity:.5}
+</style>
+<main><section>
+<output id="clock"></output><h1 id="title">Пять маршрутов по Волгограду</h1>
+<p id="task">Изучи условие, подбери кафе в форме и выбери ответ здесь. На каждое задание — две минуты. Можно пропустить. Личные данные не нужны. В конце сохрани файл результатов.</p>
+<button id="start" disabled>Начать</button>
+<div id="controls" hidden><select id="choice" aria-label="Ответ">
+<option value="">Выбери кафе</option><option>Местная кухня</option><option>Быстрое кафе</option><option>Обед</option>
+</select><button id="submit">Ответить</button> <button id="skip">Пропустить</button></div>
+<a id="download" hidden download="smarttour-trial.json">Сохранить ответы</a>
+</section>
+<iframe title="Подбор кафе" src="/" hidden></iframe></main>
+<script>
+const $=id=>document.getElementById(id);
+const frame=document.querySelector('iframe');
+const cases=[
+ ['12:00','13:00','fast','Обед','12:50'],
+ ['12:00','13:00','local','Местная кухня','12:57'],
+ ['12:00','12:55','local','Обед','12:50'],
+ ['11:50','12:31','fast','Быстрое кафе','12:31'],
+ ['14:22','15:12','fast','Обед','15:12']
+];
+const simulation=new URLSearchParams(location.search).has('simulation')||navigator.webdriver;
+const rows=[];
+let start, timer;
+function ready(){
+ if(!frame.contentDocument?.querySelector('#plan'))return;
+ $('start').disabled=false;
+}
+frame.onload=ready; ready();
+function next(){
+ if(rows.length===5){
+  const count=rows.filter(x=>x.correct).length;
+  $('title').textContent=(simulation?'Автопрогон':'Результат')+' · '+count+' из 5';
+  $('task').textContent='Сохрани файл и передай его организатору.';
+  $('clock').textContent='';
+  $('start').hidden=true;
+  const report={mode:simulation?'simulation':'participant',limitSeconds:120,correct:count,rows};
+  $('download').href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+  $('download').hidden=false;
+  return;
+ }
+ const [a,b,p]=cases[rows.length];
+ const doc=frame.contentDocument;
+ doc.querySelector('#plan').reset();
+ doc.querySelector('details').open=false;
+ doc.querySelector('#hint').textContent='';
+ doc.querySelector('article').textContent='Подбери кафе по условию.';
+ $('title').textContent=(simulation?'Автопрогон · ':'')+'Задание '+(rows.length+1)+' из 5';
+ $('task').textContent='Выход в '+a+', нужно быть в Б к '+b+'. '+(p==='fast'?'Хочется прийти как можно раньше.':'Хочется попробовать местную кухню. Если не успеваешь, выбери самый быстрый вариант.');
+ $('choice').value='';
+ $('start').hidden=true;
+ frame.hidden=$('controls').hidden=false;
+ start=performance.now();
+ function tick(){
+  const t=120000-(performance.now()-start);
+  $('clock').textContent=Math.max(0,Math.ceil(t/1000))+' с';
+  if(t<=0)finish('timeout');
+ }
+ timer=setInterval(tick,100); tick();
+}
+function finish(reason){
+ if($('controls').hidden)return;
+ const ms=performance.now()-start;
+ if(ms>120000)reason='timeout';
+ const doc=frame.contentDocument, form=doc.querySelector('#plan');
+ if(reason==='answer' && (!$('choice').value || !doc.querySelector('article h2')))return;
+ clearInterval(timer);
+ const [a,b,p,name,arrival]=cases[rows.length];
+ const inputs=Object.fromEntries(new FormData(form));
+ const answer=$('choice').value;
+ const correct=reason==='answer' && inputs.departure===a && inputs.deadline===b && inputs.priority===p &&
+   answer===name && doc.querySelector('article h2')?.textContent===name && doc.querySelector('article strong')?.textContent===arrival;
+ rows.push({id:rows.length+1,inputs,answer,reason,ms:Math.ceil(ms),correct});
+ frame.hidden=$('controls').hidden=true;
+ $('clock').textContent='';
+ if(rows.length===5)return next();
+ $('title').textContent='Записано заданий · '+rows.length+' из 5';
+ $('task').textContent='Когда будешь готова или готов, открой следующее задание.';
+ $('start').textContent='Дальше';
+ $('start').hidden=false;
+ $('start').disabled=true;
+ frame.src='/';
+}
+$('start').onclick=next;
+$('submit').onclick=()=>finish('answer');
+$('skip').onclick=()=>finish('skip');
+</script></html>

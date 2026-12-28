@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
-      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -r requirements.lock
       - run: python -m unittest discover -s tests -v
       - name: Build and verify Docker Compose
         run: |
@@ -22,6 +22,7 @@ jobs:
           npm install --no-save playwright-core@1.56.1
           npx playwright-core install chromium --only-shell
           node tests/evals/e2e.cjs
+          node tests/evals/trial.cjs
           docker compose exec -T app python -m ml.tracing.dashboard /tmp/traces.html
           docker compose exec -T app grep -q qwen2.5 /tmp/traces.html
       - name: Stop Docker Compose
