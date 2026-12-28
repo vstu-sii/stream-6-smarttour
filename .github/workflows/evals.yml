@@ -16,4 +16,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: schedule-results
-          path: docs/experiments/results/baseline.json
+          path: docs/experiments/results/lab4-baseline.json

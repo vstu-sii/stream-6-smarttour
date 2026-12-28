@@ -25,6 +25,9 @@ def init():
     with connection() as db:
         db.executescript((ROOT/"migrations/002.sql").read_text(encoding="utf8"))
 
+    with connection() as db:
+        db.executescript((ROOT/"migrations/004.sql").read_text(encoding="utf8"))
+
 def catalog():
     with connection() as db:
         return [dict(row) for row in db.execute("""SELECT id,name,local,opens,closes,

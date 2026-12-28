@@ -1,0 +1,128 @@
+{
+  "uid": "smarttour",
+  "title": "SmartTour",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Запросы к модели",
+      "type": "stat",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "smartdb"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryText": "SELECT count(*) AS calls FROM trace WHERE operation='parse'",
+          "rawQueryText": "SELECT count(*) AS calls FROM trace WHERE operation='parse'",
+          "queryType": "table",
+          "timeColumns": []
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Расход токенов",
+      "type": "stat",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "smartdb"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryText": "SELECT coalesce(sum(input_tokens+output_tokens),0) AS tokens FROM trace",
+          "rawQueryText": "SELECT coalesce(sum(input_tokens+output_tokens),0) AS tokens FROM trace",
+          "queryType": "table",
+          "timeColumns": []
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Алерты за 24 часа",
+      "type": "stat",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "smartdb"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryText": "SELECT count(*) AS alerts FROM event WHERE kind='token_alert' AND ts>=datetime('now','-1 day')",
+          "rawQueryText": "SELECT count(*) AS alerts FROM event WHERE kind='token_alert' AND ts>=datetime('now','-1 day')",
+          "queryType": "table",
+          "timeColumns": []
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Трассы и время ответа",
+      "type": "table",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "smartdb"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 12,
+        "h": 14
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryText": "SELECT request_id,operation,model,duration_ms,input_tokens,output_tokens,status FROM trace ORDER BY id DESC LIMIT 50",
+          "rawQueryText": "SELECT request_id,operation,model,duration_ms,input_tokens,output_tokens,status FROM trace ORDER BY id DESC LIMIT 50",
+          "queryType": "table",
+          "timeColumns": []
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Журнал событий",
+      "type": "table",
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "smartdb"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 12,
+        "h": 14
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryText": "SELECT ts,uid AS request_id,kind,amount FROM event ORDER BY id DESC LIMIT 50",
+          "rawQueryText": "SELECT ts,uid AS request_id,kind,amount FROM event ORDER BY id DESC LIMIT 50",
+          "queryType": "table",
+          "timeColumns": []
+        }
+      ]
+    }
+  ]
+}

@@ -57,6 +57,8 @@ async def run():
             assert all(x['actual']!='unavailable' for x in parsed)
             print('LLM',sum(x['ok'] for x in parsed),len(parsed))
             print('Verified Qwen traces:',sum(len(x['calls']) for x in parsed))
+            if not '--raw' in sys.argv and sum(x['ok'] for x in parsed)<17:
+                raise SystemExit("Qwen < 17/18")
             save('initial' if '--raw' in sys.argv else 'phrases',parsed)
     init()
     lat=sorted(x['ms'] for x in records)
@@ -70,7 +72,7 @@ async def run():
 
 def save(name,data):
     OUT.mkdir(parents=True,exist_ok=True)
-    (OUT/(name+'.json')).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    (OUT/(('lab4-' if name!='initial' else '')+name+'.json')).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as d:

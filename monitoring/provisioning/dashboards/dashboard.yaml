@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: SmartTour
+    type: file
+    options:
+      path: /dashboards
