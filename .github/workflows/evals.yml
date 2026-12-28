@@ -10,10 +10,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.lock
       - run: python -m tests.evals.run --mini
       - run: python -m tests.evals.run
       - uses: actions/upload-artifact@v4
         with:
           name: schedule-results
-          path: docs/experiments/results/lab4-baseline.json
+          path: docs/experiments/results/lab5/baseline.json

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title">
+<title id="title">Точность расчёта 100% во всех трёх работах. Разбор фраз вырос с 88,9% до 100% и сохранился на этом уровне.</title>
+<rect width="900" height="340" rx="18" fill="#f3f5ef"/>
+<g font-family="system-ui,Arial,sans-serif" fill="#163d32">
+<text x="40" y="46" font-size="24" font-weight="bold">Доля верных ответов</text>
+<g font-size="17"><rect x="474" y="31" width="18" height="18" fill="#195c4b"/><text x="503" y="46">Расчёт</text><rect x="626" y="31" width="18" height="18" fill="#a5cf58"/><text x="654" y="46">Разбор фраз</text></g>
+<path d="M100 100H850M100 190H850M100 280H850" stroke="#bbc9c1"/>
+<g text-anchor="end" font-size="16"><text x="87" y="106">100%</text><text x="87" y="196">50%</text><text x="87" y="286">0%</text></g>
+<g fill="#195c4b"><path d="M135 100h85v180h-85zM385 100h85v180h-85zM635 100h85v180h-85z"/></g>
+<path fill="#a5cf58" d="M228 120h85v160h-85zM478 100h85v180h-85zM728 100h85v180h-85z"/>
+<g text-anchor="middle" font-size="18"><text x="177" y="90">52/52</text><text x="270" y="110">16/18</text><text x="427" y="90">52/52</text><text x="520" y="90">18/18</text><text x="677" y="90">52/52</text><text x="770" y="90">18/18</text>
+<text x="224" y="313">ЛР 3</text><text x="474" y="313">ЛР 4</text><text x="724" y="313">ЛР 5</text></g></g></svg>

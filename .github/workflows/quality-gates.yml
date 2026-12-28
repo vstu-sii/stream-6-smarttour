@@ -1,5 +1,7 @@
 name: SmartTour full quality
 on:
+  push:
+    tags: ["v0.5.*"]
   pull_request:
   workflow_dispatch:
   workflow_call:
@@ -29,7 +31,9 @@ jobs:
         run: |
           docker compose exec -T -e REQUEST_LIMIT=100 -e TOKEN_LIMIT=100000 app python -m tests.evals.run --llm
           docker compose exec -T -e TOKEN_LIMIT=100000 app python -m tests.evals.cost
-          docker compose cp app:/app/docs/experiments/results ./evidence
+          docker compose exec -T app python -m tests.evals.failures
+          docker compose exec -T app python -m tests.evals.ablation
+          docker compose cp app:/app/docs/experiments/results/lab5 ./evidence
       - uses: actions/upload-artifact@v4
         with:
           name: quality-results

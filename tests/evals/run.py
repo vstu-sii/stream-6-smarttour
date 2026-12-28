@@ -8,7 +8,7 @@ from aiohttp.test_utils import TestClient, TestServer
 
 ROOT=Path(__file__).resolve().parents[2]
 GOLD=ROOT/'docs/quality/golden-dataset'
-OUT=ROOT/'docs/experiments/results'
+OUT=ROOT/'docs/experiments/results/lab5'
 
 async def run():
     from backend.routers.ai import application
@@ -72,7 +72,7 @@ async def run():
 
 def save(name,data):
     OUT.mkdir(parents=True,exist_ok=True)
-    (OUT/(('lab4-' if name!='initial' else '')+name+'.json')).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    (OUT/(name+'.json')).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as d:

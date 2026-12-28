@@ -1,6 +1,19 @@
-# SmartTour · ЛР 4 · Инфраструктура
+# SmartTour · ЛР 5 · Тестирование и метрики
 
-[Стенды, CI, выпуск и откат](docs/environments.md) · [Grafana](monitoring/README.md) · [A/B](docs/experiments/lab4.md) · [Стоимость](docs/ml-cost.md) · [Защита](docs/quality/security-report-2.md) · [Требования v3](docs/prd.md) · [Объём](docs/mvp-scope.md) · [Burndown](docs/burndown.md) · [Приёмка](docs/acceptance.md).
+Тег `v0.5.0` фиксирует код проверки. Ветка `lab5-ai-testing` содержит также протоколы и отчёты. Локально прошли 52 проверки маршрута, 18 проверок фраз и 13 проверок защиты. [Два участника](docs/north-star.md) решили по 2 из 5 заданий при цели 4/5. Все ответы получены в пределах 120 секунд. Публичная демонстрация ниже работает на версии ЛР 3.
+
+|Раздел|Материалы|
+|---|---|
+|Проверка продукта|[Приёмка и план](docs/acceptance.md) · [North Star](docs/north-star.md) · [Сценарий показа](docs/demo-narrative.md) · [Слайды](docs/SmartTour-Lab5.pdf)|
+|Модель|[Метрики](docs/ml-final-metrics.md) · [Вклад правил](docs/experiments/lab5.md) · [Ноутбук](docs/experiments/lab5.ipynb) · [Запуск релиза](docs/ml-documentation.md)|
+|Надёжность|[Нагрузка](docs/load-testing.md) · [Отказы](docs/failure-scenarios.md) · [Доступность сайта](docs/reliability.md)|
+|Качество|[Итоги](docs/quality/final-quality-report.md) · [Защита](docs/quality/final-security-report.md) · [Материалы для демо](docs/quality/trust-facts.md) · [Выгрузки](docs/experiments/results/lab5/)|
+
+Для запуска из корня проекта выполнить `docker compose up -d --build --wait --wait-timeout 480`, затем открыть [подбор](http://127.0.0.1:8766/) или [тест из пяти заданий](http://127.0.0.1:8766/trial). При первом старте загружаются веса модели.
+
+## ЛР 4 · Инфраструктура
+
+[Стенды, CI, выпуск и откат](docs/environments.md) · [Grafana](monitoring/README.md) · [A/B](docs/experiments/lab4.md) · [Стоимость](docs/ml-cost.md) · [Защита](docs/quality/security-report-2.md) · [Требования v3](docs/prd.md) · [Объём](docs/mvp-scope.md) · [Burndown](docs/burndown.md) · [Приёмка](docs/acceptance-lab4.md).
 
 Локальный прогон 28.12.2026 с Qwen и SQLite: 52/52, 18/18, 10/10 отклонённых тестовых фраз. Выгрузки в docs/experiments/results/lab4-*.json. Публичный сайт ниже относится к предыдущей работе. Выпуск четвёртой версии требует настройки production.
 

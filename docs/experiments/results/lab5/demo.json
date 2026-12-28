@@ -1,0 +1,162 @@
+[
+  {
+    "uc": 1,
+    "utc": "2026-12-28T14:14:58+00:00",
+    "request": {
+      "departure": "12:00",
+      "deadline": "13:00",
+      "priority": "fast",
+      "duration": "30",
+      "budget": "0"
+    },
+    "status": 200,
+    "result": {
+      "status": "ok",
+      "price": 350,
+      "wait": 0,
+      "others": [
+        {
+          "name": "Ресторан «Берег»",
+          "price": 950,
+          "arrival": "12:50",
+          "wait": 0
+        },
+        {
+          "name": "Местная кухня",
+          "price": 650,
+          "arrival": "12:57",
+          "wait": 0
+        }
+      ],
+      "to": 5,
+      "from": 6,
+      "cafeId": "quick",
+      "name": "Быстрое кафе",
+      "start": "12:05",
+      "end": "12:35",
+      "arrival": "12:41",
+      "spare": 19,
+      "reason": "fastest"
+    }
+  },
+  {
+    "uc": 2,
+    "utc": "2026-12-28T14:15:04+00:00",
+    "request": {
+      "departure": "12:00",
+      "deadline": "13:00",
+      "priority": "local",
+      "duration": "30",
+      "budget": "0"
+    },
+    "status": 200,
+    "result": {
+      "status": "ok",
+      "price": 650,
+      "wait": 0,
+      "others": [
+        {
+          "name": "Быстрое кафе",
+          "price": 350,
+          "arrival": "12:41",
+          "wait": 0
+        },
+        {
+          "name": "Ресторан «Берег»",
+          "price": 950,
+          "arrival": "12:50",
+          "wait": 0
+        }
+      ],
+      "to": 12,
+      "from": 15,
+      "cafeId": "local",
+      "name": "Местная кухня",
+      "start": "12:12",
+      "end": "12:42",
+      "arrival": "12:57",
+      "spare": 3,
+      "reason": "local"
+    }
+  },
+  {
+    "uc": 3,
+    "utc": "2026-12-28T14:15:09+00:00",
+    "request": {
+      "departure": "12:00",
+      "deadline": "12:55",
+      "priority": "local",
+      "duration": "30",
+      "budget": "0"
+    },
+    "status": 200,
+    "result": {
+      "status": "ok",
+      "price": 350,
+      "wait": 0,
+      "others": [
+        {
+          "name": "Ресторан «Берег»",
+          "price": 950,
+          "arrival": "12:50",
+          "wait": 0
+        }
+      ],
+      "to": 5,
+      "from": 6,
+      "cafeId": "quick",
+      "name": "Быстрое кафе",
+      "start": "12:05",
+      "end": "12:35",
+      "arrival": "12:41",
+      "spare": 14,
+      "reason": "fallback"
+    }
+  },
+  {
+    "uc": 4,
+    "utc": "2026-12-28T14:15:13+00:00",
+    "request": {
+      "departure": "12:00",
+      "deadline": "12:40",
+      "priority": "local",
+      "duration": "30",
+      "budget": "0"
+    },
+    "status": 200,
+    "result": {
+      "status": "empty",
+      "reason": "no_feasible_stop",
+      "message": "Не хватает 1 мин. Самое раннее прибытие в Б — 12:41. Сдвинь срок или сократи время в заведении."
+    }
+  },
+  {
+    "uc": 5,
+    "utc": "2026-12-28T14:15:17+00:00",
+    "request": {
+      "departure": "12:00",
+      "deadline": "11:45",
+      "priority": "fast",
+      "duration": "30",
+      "budget": "0"
+    },
+    "status": 422,
+    "result": {
+      "status": "invalid",
+      "message": "Срок прибытия должен быть позже отправления в тот же день."
+    }
+  },
+  {
+    "uc": 6,
+    "utc": "2026-12-28T14:15:21+00:00",
+    "request": {
+      "text": "12:00 до 13:00, хочу местную кухню"
+    },
+    "status": 200,
+    "result": {
+      "departure": "12:00",
+      "deadline": "13:00",
+      "priority": "local"
+    }
+  }
+]
