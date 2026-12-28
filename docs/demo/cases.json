@@ -1,0 +1,118 @@
+[
+  {
+    "attempt": 1,
+    "text": "Выхожу в 12:00, прибыть до 13:00, хочу местную кухню",
+    "priority": "local",
+    "answer": {
+      "status": "ok",
+      "cafeId": "local",
+      "name": "Местная кухня",
+      "arrival": "12:57",
+      "start": "12:12",
+      "end": "12:42",
+      "spare": 3,
+      "reason": "local"
+    },
+    "ms": 295.01
+  },
+  {
+    "attempt": 1,
+    "text": "Выхожу в 12:00, прибыть до 13:00, нужно быстрее",
+    "priority": "fast",
+    "answer": {
+      "status": "ok",
+      "cafeId": "lunch",
+      "name": "Обед",
+      "arrival": "12:50",
+      "start": "12:08",
+      "end": "12:38",
+      "spare": 10,
+      "reason": "fastest"
+    },
+    "ms": 266.97
+  },
+  {
+    "attempt": 1,
+    "text": "Выхожу в 12:00, прибыть до 12:55, хочу местную кухню",
+    "priority": "local",
+    "answer": {
+      "status": "ok",
+      "cafeId": "lunch",
+      "name": "Обед",
+      "arrival": "12:50",
+      "start": "12:08",
+      "end": "12:38",
+      "spare": 5,
+      "reason": "fallback"
+    },
+    "ms": 246.83
+  },
+  {
+    "attempt": 1,
+    "text": "Выхожу в 12:00, прибыть до 12:45, хочу местную кухню",
+    "priority": "local",
+    "answer": {
+      "status": "empty",
+      "reason": "no_feasible_stop"
+    },
+    "ms": 249.66
+  },
+  {
+    "attempt": 2,
+    "text": "Выхожу в 12:00, прибыть до 13:00, хочу местную кухню",
+    "priority": "local",
+    "answer": {
+      "status": "ok",
+      "cafeId": "local",
+      "name": "Местная кухня",
+      "arrival": "12:57",
+      "start": "12:12",
+      "end": "12:42",
+      "spare": 3,
+      "reason": "local"
+    },
+    "ms": 259.75
+  },
+  {
+    "attempt": 2,
+    "text": "Выхожу в 12:00, прибыть до 13:00, нужно быстрее",
+    "priority": "fast",
+    "answer": {
+      "status": "ok",
+      "cafeId": "lunch",
+      "name": "Обед",
+      "arrival": "12:50",
+      "start": "12:08",
+      "end": "12:38",
+      "spare": 10,
+      "reason": "fastest"
+    },
+    "ms": 275.66
+  },
+  {
+    "attempt": 2,
+    "text": "Выхожу в 12:00, прибыть до 12:55, хочу местную кухню",
+    "priority": "local",
+    "answer": {
+      "status": "ok",
+      "cafeId": "lunch",
+      "name": "Обед",
+      "arrival": "12:50",
+      "start": "12:08",
+      "end": "12:38",
+      "spare": 5,
+      "reason": "fallback"
+    },
+    "ms": 259.51
+  },
+  {
+    "attempt": 2,
+    "text": "Выхожу в 12:00, прибыть до 12:45, хочу местную кухню",
+    "priority": "local",
+    "answer": {
+      "status": "empty",
+      "reason": "no_feasible_stop"
+    },
+    "ms": 241.4
+  }
+]
