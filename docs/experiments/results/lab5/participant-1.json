@@ -1,0 +1,68 @@
+{
+  "mode": "participant",
+  "limitSeconds": 120,
+  "correct": 2,
+  "rows": [
+    {
+      "id": 1,
+      "inputs": {
+        "departure": "12:00",
+        "deadline": "13:00",
+        "priority": "fast"
+      },
+      "answer": "Быстрое кафе",
+      "reason": "answer",
+      "ms": 18901,
+      "correct": false
+    },
+    {
+      "id": 2,
+      "inputs": {
+        "departure": "12:00",
+        "deadline": "13:00",
+        "priority": "fast"
+      },
+      "answer": "Местная кухня",
+      "reason": "answer",
+      "ms": 18106,
+      "correct": false
+    },
+    {
+      "id": 3,
+      "inputs": {
+        "departure": "12:00",
+        "deadline": "12:55",
+        "priority": "fast"
+      },
+      "answer": "Быстрое кафе",
+      "reason": "answer",
+      "ms": 45715,
+      "correct": false
+    },
+    {
+      "id": 4,
+      "inputs": {
+        "departure": "11:50",
+        "deadline": "12:31",
+        "priority": "fast"
+      },
+      "answer": "Быстрое кафе",
+      "reason": "answer",
+      "ms": 37277,
+      "correct": true
+    },
+    {
+      "id": 5,
+      "inputs": {
+        "departure": "14:22",
+        "deadline": "15:12",
+        "priority": "fast"
+      },
+      "answer": "Обед",
+      "reason": "answer",
+      "ms": 28929,
+      "correct": true
+    }
+  ],
+  "version": "v0.5.0-portable"
+}
