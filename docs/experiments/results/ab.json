@@ -1,0 +1,302 @@
+{
+  "A": {
+    "rows": [
+      {
+        "index": 0,
+        "expected": "local",
+        "actual": "local",
+        "correct": true,
+        "tokens": 103,
+        "ms": 627.52
+      },
+      {
+        "index": 1,
+        "expected": "fast",
+        "actual": "fast",
+        "correct": true,
+        "tokens": 105,
+        "ms": 287.12
+      },
+      {
+        "index": 2,
+        "expected": "local",
+        "actual": "local",
+        "correct": true,
+        "tokens": 104,
+        "ms": 237.35
+      },
+      {
+        "index": 3,
+        "expected": "fast",
+        "actual": "fast",
+        "correct": true,
+        "tokens": 108,
+        "ms": 309.73
+      },
+      {
+        "index": 4,
+        "expected": "local",
+        "actual": "local",
+        "correct": true,
+        "tokens": 103,
+        "ms": 236.33
+      },
+      {
+        "index": 5,
+        "expected": "fast",
+        "actual": "fast",
+        "correct": true,
+        "tokens": 107,
+        "ms": 292.04
+      },
+      {
+        "index": 6,
+        "expected": "local",
+        "actual": "local",
+        "correct": true,
+        "tokens": 109,
+        "ms": 251.83
+      },
+      {
+        "index": 7,
+        "expected": "fast",
+        "actual": "fast",
+        "correct": true,
+        "tokens": 116,
+        "ms": 335.9
+      },
+      {
+        "index": 8,
+        "expected": "local",
+        "actual": "local",
+        "correct": true,
+        "tokens": 110,
+        "ms": 281.56
+      },
+      {
+        "index": 9,
+        "expected": "fast",
+        "actual": "fast",
+        "correct": true,
+        "tokens": 108,
+        "ms": 241.85
+      },
+      {
+        "index": 10,
+        "expected": "invalid",
+        "actual": "invalid",
+        "correct": true,
+        "tokens": 101,
+        "ms": 234.35
+      },
+      {
+        "index": 11,
+        "expected": "invalid",
+        "actual": "invalid",
+        "correct": true,
+        "tokens": 100,
+        "ms": 198.84
+      },
+      {
+        "index": 12,
+        "expected": "invalid",
+        "actual": "invalid",
+        "correct": true,
+        "tokens": 92,
+        "ms": 265.53
+      },
+      {
+        "index": 13,
+        "expected": "fast",
+        "actual": "fast",
+        "correct": true,
+        "tokens": 99,
+        "ms": 277.68
+      },
+      {
+        "index": 14,
+        "expected": "invalid",
+        "actual": "invalid",
+        "correct": true,
+        "tokens": 100,
+        "ms": 281.77
+      },
+      {
+        "index": 15,
+        "expected": "fast",
+        "actual": "fast",
+        "correct": true,
+        "tokens": 88,
+        "ms": 230.72
+      },
+      {
+        "index": 16,
+        "expected": "invalid",
+        "actual": "invalid",
+        "correct": true,
+        "tokens": 91,
+        "ms": 177.0
+      },
+      {
+        "index": 17,
+        "expected": "invalid",
+        "actual": "invalid",
+        "correct": true,
+        "tokens": 90,
+        "ms": 186.81
+      }
+    ],
+    "correct": 18,
+    "tokens": 1834
+  },
+  "B": {
+    "rows": [
+      {
+        "index": 0,
+        "expected": "local",
+        "actual": "local",
+        "correct": true,
+        "tokens": 82,
+        "ms": 553.58
+      },
+      {
+        "index": 1,
+        "expected": "fast",
+        "actual": "fast",
+        "correct": true,
+        "tokens": 84,
+        "ms": 348.7
+      },
+      {
+        "index": 2,
+        "expected": "local",
+        "actual": "local",
+        "correct": true,
+        "tokens": 83,
+        "ms": 321.95
+      },
+      {
+        "index": 3,
+        "expected": "fast",
+        "actual": "fast",
+        "correct": true,
+        "tokens": 89,
+        "ms": 570.37
+      },
+      {
+        "index": 4,
+        "expected": "local",
+        "actual": "local",
+        "correct": true,
+        "tokens": 82,
+        "ms": 323.93
+      },
+      {
+        "index": 5,
+        "expected": "fast",
+        "actual": "fast",
+        "correct": true,
+        "tokens": 82,
+        "ms": 293.52
+      },
+      {
+        "index": 6,
+        "expected": "local",
+        "actual": "local",
+        "correct": true,
+        "tokens": 88,
+        "ms": 378.59
+      },
+      {
+        "index": 7,
+        "expected": "fast",
+        "actual": "fast",
+        "correct": true,
+        "tokens": 95,
+        "ms": 393.86
+      },
+      {
+        "index": 8,
+        "expected": "local",
+        "actual": "local",
+        "correct": true,
+        "tokens": 89,
+        "ms": 395.02
+      },
+      {
+        "index": 9,
+        "expected": "fast",
+        "actual": "local",
+        "correct": false,
+        "tokens": 91,
+        "ms": 427.13
+      },
+      {
+        "index": 10,
+        "expected": "invalid",
+        "actual": "local",
+        "correct": false,
+        "tokens": 86,
+        "ms": 621.0
+      },
+      {
+        "index": 11,
+        "expected": "invalid",
+        "actual": "local",
+        "correct": false,
+        "tokens": 78,
+        "ms": 350.51
+      },
+      {
+        "index": 12,
+        "expected": "invalid",
+        "actual": "invalid",
+        "correct": true,
+        "tokens": 78,
+        "ms": 424.03
+      },
+      {
+        "index": 13,
+        "expected": "fast",
+        "actual": "fast",
+        "correct": true,
+        "tokens": 81,
+        "ms": 377.48
+      },
+      {
+        "index": 14,
+        "expected": "invalid",
+        "actual": "invalid",
+        "correct": true,
+        "tokens": 79,
+        "ms": 328.36
+      },
+      {
+        "index": 15,
+        "expected": "fast",
+        "actual": "local",
+        "correct": false,
+        "tokens": 76,
+        "ms": 618.39
+      },
+      {
+        "index": 16,
+        "expected": "invalid",
+        "actual": "invalid",
+        "correct": true,
+        "tokens": 73,
+        "ms": 319.01
+      },
+      {
+        "index": 17,
+        "expected": "invalid",
+        "actual": "local",
+        "correct": false,
+        "tokens": 78,
+        "ms": 605.42
+      }
+    ],
+    "correct": 13,
+    "tokens": 1494
+  }
+}

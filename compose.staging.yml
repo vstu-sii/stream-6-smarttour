@@ -1,0 +1,6 @@
+services:
+  app:
+    environment:
+      TRACE_CONTENT: "0"
+      TOKEN_LIMIT: "4096"
+      REQUEST_LIMIT: "30"

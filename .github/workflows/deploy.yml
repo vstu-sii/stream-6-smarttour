@@ -1,0 +1,33 @@
+name: Production
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: smarttour-production
+jobs:
+  checks:
+    uses: ./.github/workflows/quality-gates.yml
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: checks
+    runs-on: ubuntu-24.04
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ship checked revision to Docker host
+        env:
+          HOST: ${{ secrets.PROD_HOST }}
+          KEY: ${{ secrets.PROD_KEY }}
+          KNOWN: ${{ secrets.PROD_KNOWN_HOSTS }}
+          URL: ${{ vars.PROD_URL }}
+        run: |
+          set -euo pipefail
+          : "${HOST:?}" "${KEY:?}" "${KNOWN:?}" "${URL:?}"
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+          git archive HEAD | ssh -o BatchMode=yes "$HOST" "mkdir -p ~/smarttour/$GITHUB_SHA && cd ~/smarttour/$GITHUB_SHA && tar xf - && bash ops/release.sh"
+          curl -fsS --retry 3 "${URL%/}/health" | grep -q true

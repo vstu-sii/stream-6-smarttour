@@ -1,4 +1,10 @@
-# SmartTour · ЛР 3 · Прототипирование MVP
+# SmartTour · ЛР 4 · Инфраструктура
+
+[Стенды, CI, выпуск и откат](docs/environments.md) · [Grafana](monitoring/README.md) · [A/B](docs/experiments/lab4.md) · [Стоимость](docs/ml-cost.md) · [Защита](docs/quality/security-report-2.md) · [Требования v3](docs/prd.md) · [Объём](docs/mvp-scope.md) · [Burndown](docs/burndown.md) · [Приёмка](docs/acceptance.md).
+
+Локальный прогон 28.12.2026 с Qwen и SQLite: 52/52, 18/18, 10/10 отклонённых тестовых фраз. Выгрузки в docs/experiments/results/lab4-*.json. Публичный сайт ниже относится к предыдущей работе. Выпуск четвёртой версии требует настройки production.
+
+## SmartTour · ЛР 3 · Прототипирование MVP
 
 SmartTour помогает выбрать заведение по пути из А в Б в Волгограде и успеть к заданному времени. Обе версии используют учебные данные, но каталоги, часы работы и правила расчёта различаются.
 

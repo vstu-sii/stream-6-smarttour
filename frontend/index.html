@@ -22,7 +22,7 @@ async function post(path,body,target){
  try{
  const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(28000)});
  const data=await r.json();
- if(r.status===422){target.textContent=data.message;return}
+ if(r.status===422||r.status===429){target.textContent=data.message;return}
  if(!r.ok)throw Error();
  return data;
  }catch{target.textContent=path==='/parse'?'Разбор недоступен. Заполни поля вручную.':'Сервис недоступен. Попробуй ещё раз.'}

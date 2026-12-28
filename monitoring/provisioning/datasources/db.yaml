@@ -1,0 +1,12 @@
+apiVersion: 1
+datasources:
+  - name: SmartTour
+    uid: smartdb
+    type: frser-sqlite-datasource
+    access: proxy
+    editable: false
+    jsonData:
+      path: /state/smart.sqlite
+      pathPrefix: "file:"
+      pathOptions: "mode=ro"
+      attachLimit: 0

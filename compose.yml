@@ -1,13 +1,18 @@
 services:
   app:
     build: .
-    ports: ["127.0.0.1:8766:8766"]
+    ports: ["127.0.0.1:${APP_PORT:-8766}:8766"]
     environment:
+      TOKEN_LIMIT: ${TOKEN_LIMIT:-100000}
+      REQUEST_LIMIT: ${REQUEST_LIMIT:-100}
       SMART_DB: /state/smart.sqlite
       LLM_URL: http://llm:8080/v1/chat/completions
       TRACE_CONTENT: ${TRACE_CONTENT:-0}
     volumes:
       - state:/state
+    depends_on:
+      llm:
+        condition: service_started
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8766/health',timeout=3)"]
       interval: 5s
