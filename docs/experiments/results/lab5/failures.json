@@ -1,0 +1,70 @@
+[
+  {
+    "outage": "model",
+    "phrase": "тороплюсь",
+    "calls": 2,
+    "http": 200,
+    "actual": "fast"
+  },
+  {
+    "outage": "model",
+    "phrase": "волгоградскую кухню",
+    "calls": 2,
+    "http": 200,
+    "actual": "local"
+  },
+  {
+    "outage": "model",
+    "phrase": "быстрее",
+    "calls": 2,
+    "http": 200,
+    "actual": "fast"
+  },
+  {
+    "outage": "model",
+    "phrase": "не хочу местную кухню",
+    "calls": 2,
+    "http": 422,
+    "actual": "invalid"
+  },
+  {
+    "outage": "db",
+    "path": "/health",
+    "http": 503,
+    "body": {
+      "ok": false
+    }
+  },
+  {
+    "outage": "db",
+    "path": "/recommend",
+    "http": 503,
+    "body": {
+      "status": "unavailable",
+      "message": "Сервис временно недоступен"
+    }
+  },
+  {
+    "outage": "recovered",
+    "path": "/health",
+    "http": 200,
+    "body": {
+      "ok": true
+    }
+  },
+  {
+    "outage": "recovered",
+    "path": "/recommend",
+    "http": 200,
+    "body": {
+      "status": "ok",
+      "cafeId": "local",
+      "name": "Местная кухня",
+      "arrival": "12:57",
+      "start": "12:12",
+      "end": "12:42",
+      "spare": 3,
+      "reason": "local"
+    }
+  }
+]
