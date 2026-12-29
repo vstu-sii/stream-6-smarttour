@@ -24,6 +24,7 @@ async function post(path,body,target){
  const data=await r.json();
  if(r.status===422||r.status===429){target.textContent=data.message;return}
  if(!r.ok)throw Error();
+ if(path==='/parse')data.source=r.headers.get('X-Decision-Source');
  return data;
  }catch{target.textContent=path==='/parse'?'Разбор недоступен. Заполни поля вручную.':'Сервис недоступен. Попробуй ещё раз.'}
  finally{controls.forEach(x=>x.disabled=false)}
@@ -31,7 +32,8 @@ async function post(path,body,target){
 document.querySelector('#parse').onclick=async()=>{
  const q=await post('/parse',{text:document.querySelector('#phrase').value},hint);
  if(q){for(const k of ['departure','deadline','priority'])form.elements[k].value=q[k];
- hint.textContent='Проверь время и приоритет перед расчётом.';answer.textContent='Подтверди выбор кнопкой «Подобрать кафе».'}
+ const note={fallback:'Модель недоступна. Поля заполнены по ключевым словам. ',quota:'Лимит модели исчерпан. Применены правила. ',cache:'Повтор запроса. Использован сохранённый разбор. '};
+ hint.textContent=(note[q.source]||'')+'Проверь время и приоритет перед расчётом.';answer.textContent='Подтверди выбор кнопкой «Подобрать кафе».'}
 };
 form.oninput=()=>answer.textContent='Параметры изменились. Подбери кафе заново.';
 form.onsubmit=async e=>{

@@ -13,6 +13,7 @@ from ml.models.baseline import choose, parse
 CACHE=web.AppKey("cache",dict)
 
 async def handle(request):
+    source="schedule"
     uid=uuid.uuid4().hex
     try:
         addr=request.remote or "unknown"
@@ -28,15 +29,19 @@ async def handle(request):
             key=hashlib.sha256(q["text"].encode()).digest()
             cache=request.app[CACHE]
             if key in cache:
+                source="cache"
                 result=cache[key]
                 event(uid,"cache_hit")
             elif reserve(addr,uid,4096)=="fallback":
+                source="quota"
                 result=cheap(text)
                 event(uid,"rules")
             else:
                 try:
+                    source="model"
                     result=await parse(uid,q["text"],raw_eval=request.app[RAW])
                 except OSError:
+                    source="fallback"
                     event(uid,"model_down")
                     result=cheap(text)
                 else:
@@ -46,7 +51,7 @@ async def handle(request):
         else:
             result=await choose(uid,q)
         event(uid,"success")
-        return web.json_response(result,headers={"X-Request-ID":uid})
+        return web.json_response(result,headers={"X-Request-ID":uid,"X-Decision-Source":source})
     except ValueError as exc:
         event(uid,"rejected")
         return web.json_response(dict(status="invalid",message=str(exc)),status=422)
