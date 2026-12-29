@@ -1,15 +1,17 @@
 # SmartTour · ЛР 6 · Demo Day
 
-[Открыть публичное демо](https://smarttour-volga.netlify.app/) · [Презентация, 12 слайдов](docs/demo/presentation.pdf) · [Видео, 2:16](docs/demo/video-link.md) · [Выступление на 9 минут](docs/demo/scenario.md)
+[Открыть публичное демо](https://smarttour-volga.netlify.app/) · [PDF, 12 слайдов](docs/demo/presentation.pdf) · [PowerPoint с заметками](docs/demo/presentation.pptx) · [Видео, 2:16](docs/demo/video-link.md) · [Выступление на 9 минут](docs/demo/scenario.md)
 
 Тег **v0.6.0-demo**, база PR — lab5-ai-testing. [Клиент Netlify](demo-netlify/) взят из опубликованного архива. При проверке 29.12.2026 HTML совпал с сайтом с учётом панели хостинга. Проксируемый API развёрнут отдельно. Удалённая версия использует ключевые слова и расширенные часы. Локальная сборка с Qwen и дневным каталогом проверяется отдельно. Новая выкладка тега на Netlify не подтверждена.
 
-|Что проверить|Материалы|
+Проект выполнен индивидуально. В одном PR собраны материалы по четырём ролям.
+
+|Роль|Материалы|
 |---|---|
-|Репетиции и вопросы|[Таймер для скачивания](docs/demo/timer.html) · [Вопросы и блок доверия](docs/demo/trust-block.md)|
+|Продукт|[Сценарий](docs/demo/scenario.md) · [Таймер для скачивания](docs/demo/timer.html) · [Вопросы и блок доверия](docs/demo/trust-block.md)|
 |Модель|[Объяснение](docs/demo/ai-block.md) · [Кейсы](docs/demo/ai-cases.md) · [Протокол](docs/demo-run.md) · [Ноутбук](docs/demo-run.ipynb)|
-|Сбои и защита|[План Б](docs/demo/plan-b.md) · [Проверка защиты](docs/demo/redteam-check.md) · [Тест модели](tests/evals/demo_day.py)|
-|Подготовка|[Сброс одной командой](scripts/demo-seed/README.md) · [Два прохода сайта](tests/evals/stage.cjs) · [Проверки GitHub](https://github.com/vstu-sii/stream-6-smarttour/actions)|
+|Качество и безопасность|[План Б](docs/demo/plan-b.md) · [Проверка защиты](docs/demo/redteam-check.md) · [Тест модели](tests/evals/demo_day.py)|
+|Выкатка|[План Б](docs/demo/plan-b.md) · [Сброс одной командой](scripts/demo-seed/README.md) · [Два прохода сайта](tests/evals/stage.cjs) · [Проверки GitHub](https://github.com/vstu-sii/stream-6-smarttour/actions)|
 
 **Регламент заморозки.** Не менять публикацию с момента объявления фриза минимум за 24 часа до показа и до конца выступления. Зафиксировать время объявления и показа, сверить клиент с тегом, проверить Actions, открыть дашборд и видео. Дата выступления и фактический интервал пока не подтверждены. Две устные репетиции и Q&A фиксирует докладчица.
 
